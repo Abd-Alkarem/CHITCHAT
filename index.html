@@ -117,14 +117,16 @@ details summary::after{content:"⌄";float:inline-end;color:var(--muted)}details
   <div class="bar"><button class="ib" data-home type="button" aria-label="رجوع"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><h2>محادثة جديدة</h2></div>
   <div class="scroll"><div class="col steps">
     <div class="step">
-      <div class="h"><span class="n">١</span>أرسل رمز الدعوة لصاحبك</div>
-      <textarea class="code" id="offerOut" readonly placeholder="جارٍ إنشاء الرمز…"></textarea>
-      <div class="row"><button id="copyOffer" type="button">نسخ</button><button class="main" id="shareOffer" type="button">مشاركة</button></div>
+      <div class="h"><span class="n">١</span>أرسل رابط الدعوة لصاحبك</div>
+      <p class="hint" style="margin:-4px 0 10px">يفتح الرابط فيظهر له رمز الرد مباشرة.</p>
+      <textarea class="code" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" id="offerOut" readonly placeholder="جارٍ إنشاء الرمز…"></textarea>
+      <div class="row"><button id="copyOffer" type="button">نسخ الرابط</button><button class="main" id="shareOffer" type="button">مشاركة الرابط</button></div>
     </div>
     <div class="step">
-      <div class="h"><span class="n">٢</span>الصق رمز الرد الذي يرسله لك</div>
-      <textarea class="code" id="answerIn" placeholder="SIR-A…"></textarea>
-      <button class="main wide" id="connectBtn" type="button">اتصال</button>
+      <div class="h"><span class="n">٢</span>الصق الرد الذي يرسله لك</div>
+      <p class="hint" style="margin:-4px 0 10px">أو افتح رابط الرد في نفس المتصفح، فيُلصق هنا ويتصل وحده.</p>
+      <textarea class="code" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" id="answerIn" placeholder="SIR-A…"></textarea>
+      <div class="row" style="margin-top:10px"><button id="pasteAns" type="button">لصق</button><button class="main" id="connectBtn" type="button">اتصال</button></div>
       <p class="msg" id="hostMsg"></p>
     </div>
   </div></div>
@@ -135,16 +137,28 @@ details summary::after{content:"⌄";float:inline-end;color:var(--muted)}details
   <div class="scroll"><div class="col steps">
     <div class="step">
       <div class="h"><span class="n">١</span>الصق رمز الدعوة</div>
-      <textarea class="code" id="offerIn" placeholder="SIR-O…"></textarea>
+      <textarea class="code" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" id="offerIn" placeholder="SIR-O…"></textarea>
       <button class="main wide" id="answerBtn" type="button">إنشاء رمز الرد</button>
       <p class="msg" id="guestMsg"></p>
     </div>
     <div class="step" id="answerCard" hidden>
-      <div class="h"><span class="n">٢</span>أرسل رمز الرد لصاحبك</div>
-      <textarea class="code" id="answerOut" readonly></textarea>
-      <div class="row"><button id="copyAnswer" type="button">نسخ</button><button class="main" id="shareAnswer" type="button">مشاركة</button></div>
+      <div class="h"><span class="n">٢</span>أرسل الرد لصاحبك</div>
+      <label for="gpass" style="display:block;font-weight:600;margin:4px 0 6px">كلمة السر الإضافية <span style="color:var(--muted);font-weight:400">(إن اتفقتما عليها)</span></label>
+      <input id="gpass" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="اكتبها قبل أن يلصق صاحبك الرد" style="margin-bottom:10px">
+      <textarea class="code" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" id="answerOut" readonly></textarea>
+      <div class="row"><button id="copyAnswer" type="button">نسخ الرد</button><button class="main" id="shareAnswer" type="button">مشاركة الرد</button></div>
       <div class="wait"><i></i>بانتظار أن يلصقه صاحبك… أبقِ الصفحة مفتوحة</div>
     </div>
+  </div></div>
+</section>
+
+<section class="screen" id="relay" hidden>
+  <div class="scroll"><div class="col" style="text-align:center;padding-top:80px">
+    <div class="mark" style="width:80px;height:80px;border-radius:26px;background:var(--acc);display:grid;place-items:center;margin:0 auto 18px;color:#fff">✓</div>
+    <h2 id="relayT" style="margin:0 0 8px">جارٍ إرسال الرد…</h2>
+    <p class="hint" id="relayP" style="font-size:15px"></p>
+    <textarea class="code" id="relayCode" readonly hidden style="margin-top:14px"></textarea>
+    <button class="main wide" id="relayCopy" type="button" hidden>نسخ الرد</button>
   </div></div>
 </section>
 
@@ -270,7 +284,7 @@ details summary::after{content:"⌄";float:inline-end;color:var(--muted)}details
 {
 const $ = id => document.getElementById(id);
 const te = new TextEncoder(), td = new TextDecoder();
-const screens = ['home', 'host', 'guest', 'chat'];
+const screens = ['home', 'host', 'guest', 'chat', 'relay'];
 function show(id) { screens.forEach(s => $(s).hidden = s !== id); }
 function say(el, t, k) { el.textContent = t; el.className = 'msg ' + (k || ''); }
 const b64u = b => { let s = ''; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode.apply(null, b.subarray(i, i + 32768)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
@@ -288,10 +302,12 @@ async function encodeCode(tag, desc) {
   return 'SIR-' + tag + 'p:' + b64u(raw);
 }
 async function decodeCode(tag, text) {
-  const m = text.replace(/\s+/g, '').match(new RegExp('SIR-' + tag + '([zp]):([A-Za-z0-9_-]+)'));
+  // messengers/keyboards sometimes lowercase or split the prefix, so match it case-insensitively and drop invisible chars
+  const clean = text.replace(/[\s\u200B-\u200F\u202A-\u202E\u2060\uFEFF]+/g, '');
+  const m = clean.match(new RegExp('SIR-' + tag + '([zp]):([A-Za-z0-9_-]+)', 'i'));
   if (!m) throw new Error('nocode');
   let raw = unb64u(m[2]);
-  if (m[1] === 'z') raw = await pipe(raw, DecompressionStream);
+  if (m[1].toLowerCase() === 'z') raw = await pipe(raw, DecompressionStream);
   const o = JSON.parse(td.decode(raw));
   return { type: o.t, sdp: o.s };
 }
@@ -329,6 +345,7 @@ async function startHost() {
 }
 async function startGuest() {
   const m = $('guestMsg');
+  if (startGuest.busy) return; startGuest.busy = true;
   try {
     const offer = await decodeCode('O', $('offerIn').value);
     reset();
@@ -341,8 +358,9 @@ async function startGuest() {
     await pc.setLocalDescription(await pc.createAnswer());
     await gathered();
     $('answerOut').value = await encodeCode('A', pc.localDescription);
-    $('answerCard').hidden = false; say(m, 'تم ✓ أرسل رمز الرد لصاحبك', 'ok');
+    $('answerCard').hidden = false; say(m, 'تم ✓ اكتب كلمة السر إن وُجدت، ثم أرسل الرد لصاحبك', 'ok'); $('gpass').value = $('pass').value;
   } catch (e) { say(m, e.message === 'nocode' ? 'هذا ليس رمز دعوة. يجب أن يبدأ بـ SIR-O' : 'الرمز ناقص أو تالف — انسخه كاملًا', 'err'); }
+  startGuest.busy = false;
 }
 async function hostConnect() {
   const m = $('hostMsg');
@@ -682,20 +700,43 @@ function finish(goHome) {
 }
 
 // ---------- copy / share ----------
-async function copy(el, btn) {
-  if (window.Native) Native.copy(el.value);
-  else try { await navigator.clipboard.writeText(el.value); } catch (e) { el.select(); document.execCommand('copy'); }
-  const t = btn.textContent; btn.textContent = 'نُسخ ✓'; setTimeout(() => btn.textContent = t, 1500);
+// links carry the code after '#', which browsers never send to any server
+const SITE = 'https://abd-alkarem.github.io/CHITCHAT/';
+const BASE = /^https:$/.test(location.protocol) && !/androidplatform\.net$/.test(location.hostname) ? location.origin + location.pathname : SITE;
+const linkOf = code => BASE + '#' + code;
+async function copyText(text, btn) {
+  if (window.Native) Native.copy(text);
+  else try { await navigator.clipboard.writeText(text); } catch (e) { const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+  const l = btn.textContent; btn.textContent = 'نُسخ ✓'; setTimeout(() => btn.textContent = l, 1500);
 }
-async function share(el, btn) {
-  if (window.Native) { Native.share(el.value); return; }
-  if (navigator.share) { try { await navigator.share({ text: el.value }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-  copy(el, btn);
+async function shareText(text, btn) {
+  if (window.Native) { Native.share(text); return; }
+  if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  copyText(text, btn);
 }
-$('copyOffer').addEventListener('click', e => copy($('offerOut'), e.currentTarget));
-$('shareOffer').addEventListener('click', e => share($('offerOut'), e.currentTarget));
-$('copyAnswer').addEventListener('click', e => copy($('answerOut'), e.currentTarget));
-$('shareAnswer').addEventListener('click', e => share($('answerOut'), e.currentTarget));
+const inviteMsg = () => 'انضم لمحادثتي السرية في «سِرّ» 🔒\n' + linkOf($('offerOut').value);
+const answerMsg = () => 'هذا ردي — افتحه في نفس المتصفح الذي أنشأت منه الدعوة:\n' + linkOf($('answerOut').value);
+$('copyOffer').addEventListener('click', e => $('offerOut').value && copyText(linkOf($('offerOut').value), e.currentTarget));
+$('shareOffer').addEventListener('click', e => $('offerOut').value && shareText(inviteMsg(), e.currentTarget));
+$('copyAnswer').addEventListener('click', e => copyText(linkOf($('answerOut').value), e.currentTarget));
+$('shareAnswer').addEventListener('click', e => shareText(answerMsg(), e.currentTarget));
+$('gpass').addEventListener('input', () => { $('pass').value = $('gpass').value; });
+$('pass').addEventListener('input', () => { $('gpass').value = $('pass').value; });
+
+// host: auto-connect as soon as a reply is pasted / delivered
+function takeAnswer(t) { if ($('host').hidden || !pc || pc.remoteDescription) return false; $('answerIn').value = t; hostConnect(); return true; }
+$('answerIn').addEventListener('input', () => { if (/SIR-A/i.test($('answerIn').value)) takeAnswer($('answerIn').value); });
+$('offerIn').addEventListener('input', () => { if (/SIR-O[zp]:[A-Za-z0-9_-]{40,}/i.test($('offerIn').value.replace(/\s+/g, '')) && $('answerCard').hidden) startGuest(); });
+$('pasteAns').addEventListener('click', async () => {
+  try { const t = await navigator.clipboard.readText(); if (/SIR-A/i.test(t)) takeAnswer(t); else say($('hostMsg'), 'لا يوجد رد في الحافظة — انسخ الرد أولًا', 'err'); }
+  catch (e) { $('answerIn').focus(); say($('hostMsg'), 'الصق الرد يدويًا في المربع (اضغط مطوّلًا ← لصق)', ''); }
+});
+// a reply link opened in another tab of this browser is handed to the tab that made the invite
+const bc = 'BroadcastChannel' in window ? new BroadcastChannel('sir-relay') : null;
+if (bc) bc.onmessage = e => {
+  const d = e.data || {};
+  if (d.type === 'answer' && typeof d.code === 'string' && takeAnswer(d.code)) bc.postMessage({ type: 'got', id: d.id });
+};
 
 $('goHost').addEventListener('click', () => startHost().catch(() => say($('hostMsg'), 'هذا المتصفح لا يدعم الاتصال المباشر', 'err')));
 $('goGuest').addEventListener('click', () => { show('guest'); $('answerCard').hidden = true; say($('guestMsg'), ''); $('offerIn').focus(); });
@@ -703,12 +744,35 @@ $('answerBtn').addEventListener('click', startGuest);
 $('connectBtn').addEventListener('click', hostConnect);
 document.querySelectorAll('[data-home]').forEach(b => b.addEventListener('click', () => { reset(); show('home'); }));
 
-// invite in URL hash: open guest screen pre-filled (the hash never reaches any server)
-if (/^#SIR-O/.test(location.hash)) { $('offerIn').value = decodeURIComponent(location.hash.slice(1)); history.replaceState(null, '', location.pathname); show('guest'); }
+// invite / reply links (the part after '#' never reaches any server)
+(function fromLink() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (!/^SIR-[OA]/i.test(h)) return;
+  history.replaceState(null, '', location.pathname);
+  if (/^SIR-O/i.test(h)) {
+    show('guest'); $('offerIn').value = h; say($('guestMsg'), 'وصلتك دعوة ✓ جارٍ إنشاء الرد…', 'ok');
+    setTimeout(startGuest, 50);
+  } else {
+    show('relay');
+    const id = rid(); let done = false;
+    const fallback = () => {
+      if (done) return;
+      $('relayT').textContent = 'افتح صفحة الدعوة والصق الرد';
+      $('relayP').textContent = 'لم أجد صفحة الدعوة مفتوحة في هذا المتصفح. ارجع إلى الصفحة التي أنشأت منها الدعوة، واضغط «لصق» بعد نسخ الرد.';
+      $('relayCode').hidden = false; $('relayCode').value = h; $('relayCopy').hidden = false;
+      $('relayCopy').onclick = e => copyText(h, e.currentTarget);
+    };
+    if (bc) {
+      bc.onmessage = e => { if (e.data && e.data.type === 'got' && e.data.id === id) { done = true; $('relayT').textContent = 'وصل الرد ✓'; $('relayP').textContent = 'ارجع إلى تبويب المحادثة، فهو يتصل الآن. يمكنك إغلاق هذا التبويب.'; } };
+      bc.postMessage({ type: 'answer', code: h, id });
+      setTimeout(fallback, 1500);
+    } else fallback();
+  }
+})();
 // codes shared into the app from another app (Android share sheet)
 window.sirIncoming = t => {
-  if (/SIR-O/.test(t) && $('chat').hidden) { reset(); show('guest'); $('answerCard').hidden = true; $('offerIn').value = t; say($('guestMsg'), 'وصل رمز الدعوة ✓ اضغط «إنشاء رمز الرد»', 'ok'); }
-  else if (/SIR-A/.test(t) && !$('host').hidden) { $('answerIn').value = t; say($('hostMsg'), 'وصل رمز الرد ✓ اضغط «اتصال»', 'ok'); }
+  if (/SIR-O/i.test(t) && $('chat').hidden) { reset(); show('guest'); $('answerCard').hidden = true; $('offerIn').value = t; say($('guestMsg'), 'وصلتك دعوة ✓ جارٍ إنشاء الرد…', 'ok'); startGuest(); }
+  else if (/SIR-A/i.test(t) && !$('host').hidden) { takeAnswer(t); }
 };
 if (!window.RTCPeerConnection) { $('goHost').disabled = true; $('goGuest').disabled = true; document.querySelector('.lead').textContent = 'هذا المتصفح لا يدعم الاتصال المباشر (WebRTC). افتح الصفحة في Chrome أو Safari أو Firefox.'; }
 }
