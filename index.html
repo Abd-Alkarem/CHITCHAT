@@ -2,184 +2,269 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f1720">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#3A76F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17212b" media="(prefers-color-scheme: dark)">
 <meta name="referrer" content="no-referrer">
 <title>سِرّ — محادثة مباشرة</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eef1f4,#0f1720);--panel:light-dark(#ffffff,#16212c);--ink:light-dark(#111a24,#e8edf2);--muted:light-dark(#5d6b7a,#8d9bab);--line:light-dark(#dde3e9,#24323f);--acc:#b3261e;--acc2:light-dark(#8f1d17,#e0574e);--me:light-dark(#b3261e,#9c2019);--them:light-dark(#ffffff,#1f2d3a);--wall:light-dark(#e6eaee,#0b121a);--ok:light-dark(#1f7a4a,#4fd08b)}
+/* Signal + Telegram: Signal blue (#3A76F0) for actions and outgoing bubbles, Telegram's patterned wallpaper,
+   header, rounded bubbles with tails, time and ticks inside the bubble. Light = Signal clean white; dark = Telegram night. */
+:root{color-scheme:light dark;
+--acc:#3A76F0;--acc-h:#2c63d6;
+--bg:light-dark(#ffffff,#0e1621);--panel:light-dark(#ffffff,#17212b);--soft:light-dark(#f2f3f5,#202b36);
+--ink:light-dark(#1b1b1d,#f5f5f5);--muted:light-dark(#707680,#7f91a4);--line:light-dark(#e6e8eb,#0b1118);
+--out:#3A76F0;--out-ink:#ffffff;--in:light-dark(#ffffff,#182533);--in-ink:light-dark(#1b1b1d,#f5f5f5);
+--ok:light-dark(#2e9e5b,#5fd39a);--warn:light-dark(#d93025,#ff6b5e);
+--wall:light-dark(#cfe0bd,#0e1621)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
-button{font:600 16px inherit;font-family:inherit;min-height:46px;padding:0 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
-button.main{background:var(--acc);border-color:var(--acc);color:#fff}
-button:disabled{opacity:.5}
-button:focus-visible,textarea:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-textarea,input[type=password],input[type=text]{width:100%;font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:11px 14px}
-.code{font:13px/1.45 ui-monospace,Menlo,monospace;direction:ltr;text-align:left;height:96px;resize:none;word-break:break-all}
-.screen{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-.scroll{flex:1;overflow-y:auto;padding:24px max(5vw,16px)}
-.col{max-width:520px;margin:0 auto}
-h1{font-size:34px;line-height:1.1;margin:14px 0 6px}
-h2{font-size:22px;margin:0 0 6px}
-.lead{color:var(--muted);margin:0 0 20px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
-.stack{display:flex;flex-direction:column;gap:10px}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row>button{flex:1}
-label{display:block;font-weight:600;margin-bottom:6px}
-.hint{font-size:14px;color:var(--muted);margin:6px 0 0}
-.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;color:var(--muted);margin-top:12px}
-.chk input{width:20px;height:20px;accent-color:var(--acc);flex:none;margin-top:3px}
-.step{display:flex;gap:12px;align-items:flex-start}
-.step b.n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:15px}
-.msg{font-size:15px;min-height:1.4em;margin:8px 0 0}.msg.err{color:var(--acc2)}.msg.ok{color:var(--ok)}
-.back{background:none;border:0;min-height:40px;padding:0 4px;color:var(--muted)}
+button{font:600 16px inherit;font-family:inherit;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--soft);color:var(--ink);cursor:pointer;transition:background .15s,transform .1s}
+button:active{transform:scale(.97)}
+button.main{background:var(--acc);color:#fff}button.main:hover{background:var(--acc-h)}
+button:disabled{opacity:.45}
+button:focus-visible,textarea:focus,input:focus{outline:none;box-shadow:0 0 0 2px var(--acc)}
+textarea,input[type=password],input[type=text]{width:100%;font:16px/1.45 inherit;font-family:inherit;color:var(--ink);background:var(--soft);border:0;border-radius:14px;padding:12px 14px}
+::placeholder{color:var(--muted)}
+.code{font:12.5px/1.45 ui-monospace,Menlo,monospace;direction:ltr;text-align:left;height:92px;resize:none;word-break:break-all}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--bg)}
+.scroll{flex:1;overflow-y:auto;padding:0 0 28px}
+.col{max-width:520px;margin:0 auto;padding:0 16px}
+.msg{font-size:14px;min-height:1.3em;margin:8px 4px 0}.msg.err{color:var(--warn)}.msg.ok{color:var(--ok)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<!-- ============ HOME ============ -->
+<!-- ============ HOME (Signal onboarding + Telegram settings list) ============ -->
 <style>
-.logo{width:76px;height:76px}
-.big{display:flex;align-items:center;gap:14px;width:100%;text-align:start;min-height:72px;padding:12px 16px}
-.big span{display:block}.big small{display:block;font-weight:400;color:var(--muted);font-size:14px}
-.big .ic{font-size:26px;flex:none}
-details{color:var(--muted);font-size:15px}details summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:40px;display:flex;align-items:center}
+.hero{text-align:center;padding:48px 16px 22px}
+.mark{width:96px;height:96px;border-radius:30px;background:var(--acc);display:grid;place-items:center;margin:0 auto 18px;color:#fff;box-shadow:0 12px 30px -10px color-mix(in srgb,var(--acc) 70%,transparent)}
+.mark svg{width:50px;height:50px}
+.hero h1{font-size:30px;line-height:1.1;margin:0 0 8px;font-weight:700}
+.lead{color:var(--muted);margin:0 auto;max-width:34ch;font-size:15.5px}
+.acts{display:flex;flex-direction:column;gap:10px;margin:22px 0 26px}
+.acts button{min-height:52px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16.5px}
+.sec{font-size:13.5px;font-weight:600;color:var(--acc);margin:0 4px 8px}
+.group{background:var(--soft);border-radius:18px;overflow:hidden;margin-bottom:18px}
+.item{padding:14px 16px;border-bottom:1px solid color-mix(in srgb,var(--muted) 18%,transparent)}
+.item:last-child{border-bottom:0}
+.item label.t{display:block;font-weight:600;margin-bottom:8px}
+.item input[type=password]{background:var(--bg)}
+.hint{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.sw{display:flex;align-items:center;gap:12px;cursor:pointer}
+.sw span{flex:1}.sw b{display:block;font-weight:600}.sw small{display:block;color:var(--muted);font-size:13.5px}
+.sw input{appearance:none;flex:none;width:46px;height:28px;border-radius:99px;background:color-mix(in srgb,var(--muted) 45%,transparent);position:relative;cursor:pointer;transition:.2s;margin:0}
+.sw input::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sw input:checked{background:var(--acc)}.sw input:checked::after{inset-inline-start:21px}
+details{color:var(--muted);font-size:14.5px}details summary{cursor:pointer;font-weight:600;color:var(--ink);padding:14px 16px;list-style:none}
+details summary::after{content:"⌄";float:inline-end;color:var(--muted)}details p{margin:0;padding:0 16px 12px}
 </style>
 <section class="screen" id="home">
   <div class="scroll"><div class="col">
-    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
-      <path d="M32 3c4 0 6 4 10 5s8-1 10 3 0 7 2 10 6 5 5 9-4 6-4 10 2 8-1 10-7 1-10 3-5 7-9 7-6-4-10-5-8 1-10-3 0-7-2-10-6-5-5-9 4-6 4-10-2-8 1-10 7-1 10-3 5-7 9-7z" fill="#b3261e"/>
-      <circle cx="32" cy="32" r="17" fill="none" stroke="#7d1812" stroke-width="2"/>
-      <path d="M22 26h20a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H31l-6 5v-5h-3a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3z" fill="#fff"/>
-    </svg>
-    <h1>سِرّ</h1>
-    <p class="lead">محادثة مباشرة بين جهازك وجهاز صاحبك. بلا حساب، بلا سيرفر يحفظ شيئًا، وكل شيء يُمحى حين تُغلق.</p>
-    <div class="stack">
-      <button class="big main" id="goHost" type="button"><span class="ic">✉️</span><span>محادثة جديدة<small style="color:#ffd9d6">أنشئ رمز دعوة وأرسله لصاحبك</small></span></button>
-      <button class="big" id="goGuest" type="button"><span class="ic">🔑</span><span>عندي رمز دعوة<small>الصق الرمز الذي وصلك</small></span></button>
+    <div class="hero">
+      <div class="mark"><svg viewBox="0 0 24 24"  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+      <h1>سِرّ</h1>
+      <p class="lead">محادثة مباشرة بين جهازك وجهاز صاحبك. بلا حساب، بلا سيرفر يحفظ شيئًا، وكل شيء يُمحى حين تُغلق.</p>
     </div>
-    <div class="card" style="margin-top:18px">
-      <label for="pass">كلمة سر إضافية (اختياري)</label>
-      <input id="pass" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="اكتباها أنتما الاثنان بنفس الشكل">
-      <p class="hint">طبقة حماية ثانية: لو اعترض أحدٌ رموز الدعوة لن يستطيع الدخول بدونها.</p>
-      <label class="chk"><input type="checkbox" id="stun" checked><span>الاتصال عبر الإنترنت (STUN). اتركه مفعّلًا إن لم تكونا على نفس الواي فاي. خادم STUN يعرف عنوان IP فقط، ولا يرى الرسائل.</span></label>
+    <div class="acts">
+      <button class="main big" id="goHost" type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> محادثة جديدة</button>
+      <button class="big" id="goGuest" type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></svg> عندي رمز دعوة</button>
     </div>
-    <details>
-      <summary>كيف يعمل؟</summary>
-      <p>١) تنشئ رمز دعوة وترسله لصاحبك بأي تطبيق. ٢) يلصقه عنده فيظهر له رمز رد يرسله لك. ٣) تلصق الرد، فيتصل الجهازان مباشرة.</p>
-      <p>الرسائل تمر من جهاز إلى جهاز بتشفير DTLS، وفوقه طبقة ثانية: مفاتيح ECDH جديدة لكل جلسة + كلمة السر الإضافية ← AES-256-GCM. المفاتيح تعيش في الذاكرة فقط وتُمحى بالخروج، فلا يمكن فك جلسة قديمة حتى لو سُرق الجهاز لاحقًا.</p>
-      <p>قارن «رقم الأمان» مع صاحبك بمكالمة أو وجهًا لوجه: إن تطابق فلا أحد في المنتصف.</p>
-    </details>
-  </div></div>
-</section>
-
-<!-- ============ HOST ============ -->
-<section class="screen" id="host" hidden>
-  <div class="scroll"><div class="col">
-    <button class="back" data-home type="button">→ رجوع</button>
-    <h2>محادثة جديدة</h2>
-    <div class="card stack">
-      <div class="step"><b class="n">١</b><div style="flex:1">
-        <label for="offerOut">أرسل رمز الدعوة لصاحبك</label>
-        <textarea class="code" id="offerOut" readonly placeholder="جارٍ إنشاء الرمز…"></textarea>
-        <div class="row" style="margin-top:8px"><button id="copyOffer" type="button">نسخ</button><button id="shareOffer" type="button">مشاركة</button></div>
-      </div></div>
+    <div class="sec">الخصوصية</div>
+    <div class="group">
+      <div class="item">
+        <label class="t" for="pass">كلمة سر إضافية <span style="color:var(--muted);font-weight:400">(اختياري)</span></label>
+        <input id="pass" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="اكتباها أنتما الاثنان بنفس الشكل">
+        <p class="hint">تُكتب قبل بدء المحادثة. لو اعترض أحدٌ الرموز لن يدخل بدونها.</p>
+      </div>
+      <div class="item">
+        <label class="sw"><span><b>الاتصال عبر الإنترنت</b><small>STUN — اتركه مفعّلًا إن لم تكونا على نفس الواي فاي. يعرف عنوان IP فقط.</small></span><input type="checkbox" id="stun" checked></label>
+      </div>
     </div>
-    <div class="card stack">
-      <div class="step"><b class="n">٢</b><div style="flex:1">
-        <label for="answerIn">الصق رمز الرد الذي يرسله لك</label>
-        <textarea class="code" id="answerIn" placeholder="SIR-A…"></textarea>
-        <button class="main" id="connectBtn" type="button" style="width:100%;margin-top:8px">اتصال</button>
-        <p class="msg" id="hostMsg"></p>
-      </div></div>
+    <div class="group">
+      <details>
+        <summary>كيف يعمل؟</summary>
+        <p>١) تنشئ رمز دعوة وترسله لصاحبك بأي تطبيق. ٢) يلصقه عنده فيظهر له رمز رد يرسله لك. ٣) تلصق الرد، فيتصل الجهازان مباشرة.</p>
+        <p>الرسائل تمر من جهاز إلى جهاز بتشفير DTLS، وفوقه طبقة ثانية: مفاتيح ECDH جديدة لكل جلسة + كلمة السر الإضافية ← AES-256-GCM. المفاتيح في الذاكرة فقط وتُمحى بالخروج.</p>
+        <p>قارن «رقم الأمان» مع صاحبك بصوتك: إن تطابق فلا أحد في المنتصف.</p>
+      </details>
     </div>
   </div></div>
 </section>
 
-<!-- ============ GUEST ============ -->
-<section class="screen" id="guest" hidden>
-  <div class="scroll"><div class="col">
-    <button class="back" data-home type="button">→ رجوع</button>
-    <h2>الانضمام لمحادثة</h2>
-    <div class="card stack">
-      <div class="step"><b class="n">١</b><div style="flex:1">
-        <label for="offerIn">الصق رمز الدعوة</label>
-        <textarea class="code" id="offerIn" placeholder="SIR-O…"></textarea>
-        <button class="main" id="answerBtn" type="button" style="width:100%;margin-top:8px">إنشاء رمز الرد</button>
-        <p class="msg" id="guestMsg"></p>
-      </div></div>
-    </div>
-    <div class="card stack" id="answerCard" hidden>
-      <div class="step"><b class="n">٢</b><div style="flex:1">
-        <label for="answerOut">أرسل رمز الرد لصاحبك</label>
-        <textarea class="code" id="answerOut" readonly></textarea>
-        <div class="row" style="margin-top:8px"><button id="copyAnswer" type="button">نسخ</button><button id="shareAnswer" type="button">مشاركة</button></div>
-        <p class="hint">⏳ بانتظار أن يلصقه صاحبك… أبقِ هذه الصفحة مفتوحة.</p>
-      </div></div>
-    </div>
-  </div></div>
-</section>
-
-<!-- ============ CHAT ============ -->
+<!-- ============ HOST / GUEST ============ -->
 <style>
-#chat{background:var(--wall)}
-.top{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
-.av{width:42px;height:42px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:#fff;font-size:20px;flex:none}
-.who{flex:1;line-height:1.25}.who b{display:block}.who small{color:var(--muted);font-size:13px}
-.who small.on{color:var(--ok)}
-.ib{min-height:42px;min-width:42px;padding:0;border:0;background:none;font-size:20px;border-radius:50%}
-.menu{position:absolute;inset-inline-end:10px;top:58px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px;z-index:5;box-shadow:0 12px 30px rgba(0,0,0,.25);min-width:230px}
-.menu button{display:block;width:100%;border:0;text-align:start;font-weight:400;min-height:44px;border-radius:10px}
-.menu button.sel{color:var(--acc2);font-weight:700}
-.menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
-.banner{background:var(--panel);margin:10px auto 0;border-radius:12px;padding:8px 14px;font-size:14px;color:var(--muted);text-align:center;max-width:90%;border:1px solid var(--line)}
-.banner b{color:var(--ink);font-family:ui-monospace,Menlo,monospace;letter-spacing:.06em;direction:ltr;display:inline-block}
-.log{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:4px;overscroll-behavior:contain}
-.bub{max-width:min(78%,480px);padding:7px 11px 5px;border-radius:18px;background:var(--them);align-self:flex-end;box-shadow:0 1px 0 rgba(0,0,0,.08);white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;animation:pop .18s ease-out}
-.bub.me{background:var(--me);color:#fff;align-self:flex-start}
-.bub .meta{display:block;font-size:11px;opacity:.7;text-align:end;white-space:nowrap;margin-top:2px}
-.bub img{display:block;max-width:100%;max-height:320px;border-radius:12px;margin:2px 0}
-.bub.gone{opacity:.0;transform:scale(.9);transition:.4s}
-.sys{align-self:center;font-size:13px;color:var(--muted);background:var(--panel);padding:3px 12px;border-radius:999px;margin:6px 0}
-@keyframes pop{from{transform:scale(.92);opacity:0}}
-.typing{font-size:13px;color:var(--muted);padding:0 16px;min-height:20px}
-.comp{display:flex;align-items:flex-end;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line)}
-.comp textarea{flex:1;min-height:44px;max-height:130px;resize:none;border-radius:22px;padding:10px 16px;unicode-bidi:plaintext}
-.comp .round{flex:none;width:44px;min-height:44px;padding:0;border-radius:50%;font-size:19px}
-.prog{height:3px;background:var(--acc);width:0;transition:width .2s}
+.bar{display:flex;align-items:center;gap:6px;padding:8px 8px;min-height:56px;background:var(--panel);border-bottom:1px solid var(--line);position:relative;z-index:2}
+.bar h2{flex:1;font-size:18px;margin:0;font-weight:600}
+.ib{min-height:44px;min-width:44px;width:44px;padding:0;border-radius:50%;background:none;color:var(--muted);display:grid;place-items:center}
+.ib:hover{background:var(--soft)}
+.steps{padding-top:18px}
+.step{background:var(--soft);border-radius:18px;padding:16px;margin-bottom:14px}
+.step .h{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:10px}
+.step .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:14px}
+.step .code{background:var(--bg)}
+.row{display:flex;gap:8px;margin-top:10px}.row>button{flex:1;min-height:44px}
+.wide{width:100%;margin-top:10px}
+.wait{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;margin-top:10px}
+.wait i{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+</style>
+<section class="screen" id="host" hidden>
+  <div class="bar"><button class="ib" data-home type="button" aria-label="رجوع"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><h2>محادثة جديدة</h2></div>
+  <div class="scroll"><div class="col steps">
+    <div class="step">
+      <div class="h"><span class="n">١</span>أرسل رمز الدعوة لصاحبك</div>
+      <textarea class="code" id="offerOut" readonly placeholder="جارٍ إنشاء الرمز…"></textarea>
+      <div class="row"><button id="copyOffer" type="button">نسخ</button><button class="main" id="shareOffer" type="button">مشاركة</button></div>
+    </div>
+    <div class="step">
+      <div class="h"><span class="n">٢</span>الصق رمز الرد الذي يرسله لك</div>
+      <textarea class="code" id="answerIn" placeholder="SIR-A…"></textarea>
+      <button class="main wide" id="connectBtn" type="button">اتصال</button>
+      <p class="msg" id="hostMsg"></p>
+    </div>
+  </div></div>
+</section>
+
+<section class="screen" id="guest" hidden>
+  <div class="bar"><button class="ib" data-home type="button" aria-label="رجوع"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><h2>الانضمام لمحادثة</h2></div>
+  <div class="scroll"><div class="col steps">
+    <div class="step">
+      <div class="h"><span class="n">١</span>الصق رمز الدعوة</div>
+      <textarea class="code" id="offerIn" placeholder="SIR-O…"></textarea>
+      <button class="main wide" id="answerBtn" type="button">إنشاء رمز الرد</button>
+      <p class="msg" id="guestMsg"></p>
+    </div>
+    <div class="step" id="answerCard" hidden>
+      <div class="h"><span class="n">٢</span>أرسل رمز الرد لصاحبك</div>
+      <textarea class="code" id="answerOut" readonly></textarea>
+      <div class="row"><button id="copyAnswer" type="button">نسخ</button><button class="main" id="shareAnswer" type="button">مشاركة</button></div>
+      <div class="wait"><i></i>بانتظار أن يلصقه صاحبك… أبقِ الصفحة مفتوحة</div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ CHAT (Telegram layout, Signal colours) ============ -->
+<style>
+#chat{background-color:var(--wall);background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27220%27%20height%3D%27220%27%20viewBox%3D%270%200%20220%20220%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%232d4a2a%27%20stroke-opacity%3D%27.16%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%2718%27%20y%3D%2730%27%20width%3D%2726%27%20height%3D%2720%27%20rx%3D%274%27/%3E%3Cpath%20d%3D%27M23%2030v-6a8%208%200%200%201%2016%200v6%27/%3E%3Crect%20x%3D%27120%27%20y%3D%2720%27%20width%3D%2736%27%20height%3D%2724%27%20rx%3D%273%27/%3E%3Cpath%20d%3D%27M120%2022l18%2013%2018-13%27/%3E%3Ccircle%20cx%3D%27190%27%20cy%3D%2792%27%20r%3D%278%27/%3E%3Cpath%20d%3D%27M196%2098l14%2014M206%20108l4-4%27/%3E%3Cpath%20d%3D%27M60%20110l4%209%2010%201-7%207%202%2010-9-5-9%205%202-10-7-7%2010-1z%27/%3E%3Cpath%20d%3D%27M140%20120h40a6%206%200%200%201%206%206v18a6%206%200%200%201-6%206h-24l-10%208v-8h-6a6%206%200%200%201-6-6v-18a6%206%200%200%201%206-6z%27/%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%27180%27%20r%3D%2712%27/%3E%3Cpath%20d%3D%27M30%20172v8l5%204%27/%3E%3Cpath%20d%3D%27M100%20175l10-10%2010%2010-10%2010z%27/%3E%3Cpath%20d%3D%27M180%20190c0-8%2012-8%2012%200s-12%208-12%200%27/%3E%3Cpath%20d%3D%27M80%2050h20M90%2040v20%27/%3E%3Ccircle%20cx%3D%27110%27%20cy%3D%2795%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%27205%27%20cy%3D%2730%27%20r%3D%273%27/%3E%3C/g%3E%3C/svg%3E");background-size:220px}
+@media (prefers-color-scheme:dark){#chat{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27220%27%20height%3D%27220%27%20viewBox%3D%270%200%20220%20220%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-opacity%3D%27.05%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%2718%27%20y%3D%2730%27%20width%3D%2726%27%20height%3D%2720%27%20rx%3D%274%27/%3E%3Cpath%20d%3D%27M23%2030v-6a8%208%200%200%201%2016%200v6%27/%3E%3Crect%20x%3D%27120%27%20y%3D%2720%27%20width%3D%2736%27%20height%3D%2724%27%20rx%3D%273%27/%3E%3Cpath%20d%3D%27M120%2022l18%2013%2018-13%27/%3E%3Ccircle%20cx%3D%27190%27%20cy%3D%2792%27%20r%3D%278%27/%3E%3Cpath%20d%3D%27M196%2098l14%2014M206%20108l4-4%27/%3E%3Cpath%20d%3D%27M60%20110l4%209%2010%201-7%207%202%2010-9-5-9%205%202-10-7-7%2010-1z%27/%3E%3Cpath%20d%3D%27M140%20120h40a6%206%200%200%201%206%206v18a6%206%200%200%201-6%206h-24l-10%208v-8h-6a6%206%200%200%201-6-6v-18a6%206%200%200%201%206-6z%27/%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%27180%27%20r%3D%2712%27/%3E%3Cpath%20d%3D%27M30%20172v8l5%204%27/%3E%3Cpath%20d%3D%27M100%20175l10-10%2010%2010-10%2010z%27/%3E%3Cpath%20d%3D%27M180%20190c0-8%2012-8%2012%200s-12%208-12%200%27/%3E%3Cpath%20d%3D%27M80%2050h20M90%2040v20%27/%3E%3Ccircle%20cx%3D%27110%27%20cy%3D%2795%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%27205%27%20cy%3D%2730%27%20r%3D%273%27/%3E%3C/g%3E%3C/svg%3E")}}
+#chat .bar{gap:10px}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#6fa0ff,var(--acc));display:grid;place-items:center;color:#fff;flex:none}
+.who{flex:1;line-height:1.25}.who b{display:block;font-weight:600;font-size:16.5px}.who small{color:var(--muted);font-size:13.5px}
+.who small.on{color:var(--acc)}
+.menu{position:absolute;inset-inline-end:8px;top:54px;background:var(--panel);border-radius:14px;padding:6px 0;z-index:5;box-shadow:0 10px 40px rgba(0,0,0,.28);min-width:240px;animation:drop .14s ease-out;transform-origin:top left}
+@keyframes drop{from{opacity:0;transform:scale(.92)}}
+.menu button{display:flex;align-items:center;gap:14px;width:100%;border-radius:0;background:none;text-align:start;font-weight:500;min-height:46px;padding:0 18px;font-size:15.5px}
+.menu button:hover{background:var(--soft)}
+.menu button svg{color:var(--muted);flex:none}
+.menu button[data-ttl]{padding-inline-start:52px;font-weight:400}
+.menu button.sel{color:var(--acc);font-weight:600}.menu button.sel::after{content:"✓";margin-inline-start:auto}
+.menu .lbl{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--muted);padding:8px 18px 2px}
+.menu hr{border:0;border-top:1px solid var(--soft);margin:6px 0}
+.menu #endBtn,.menu #endBtn svg{color:var(--warn)}
+.pin{display:flex;align-items:center;gap:10px;background:var(--panel);padding:8px 14px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--muted);position:relative;z-index:1}
+.pin::before{content:"";width:3px;align-self:stretch;border-radius:2px;background:var(--acc)}
+.pin span{flex:1}.pin b{display:block;color:var(--acc);font-weight:600;font-size:13px}
+.pin code{color:var(--ink);font:600 14px ui-monospace,Menlo,monospace;letter-spacing:.08em;direction:ltr;display:inline-block}
+.log{flex:1;overflow-y:auto;padding:10px 8px 6px;display:flex;flex-direction:column;gap:3px;overscroll-behavior:contain}
+.bub{position:relative;max-width:min(80%,460px);padding:6px 10px 6px;border-radius:16px;background:var(--in);color:var(--in-ink);align-self:flex-end;box-shadow:0 1px 1px rgba(0,0,0,.12);white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;animation:pop .16s ease-out;margin-top:3px}
+.bub::after{content:"";position:absolute;bottom:0;inset-inline-end:-6px;width:12px;height:16px;background:inherit;clip-path:path("M0 0 C0 10 4 15 12 16 L0 16 Z");transform:scaleX(-1)}
+.bub.me{background:var(--out);color:var(--out-ink);align-self:flex-start}
+.bub.me::after{inset-inline-end:auto;inset-inline-start:-6px;transform:none}
+.bub .meta{float:inline-end;font-size:11.5px;color:var(--muted);margin:8px 8px -2px 0;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.bub.me .meta{color:rgba(255,255,255,.75)}
+.bub .tick{margin-inline-start:3px;letter-spacing:-3px}
+.bub img{display:block;max-width:100%;max-height:340px;border-radius:12px;margin:-2px -6px 2px}
+.bub.gone{opacity:0;transform:scale(.85);transition:.35s}
+.sys{align-self:center;font-size:13px;color:#fff;background:rgba(0,0,0,.32);padding:4px 12px;border-radius:999px;margin:8px 0;text-align:center;max-width:90%;backdrop-filter:blur(6px)}
+@keyframes pop{from{transform:translateY(6px) scale(.97);opacity:0}}
+.typing{font-size:13px;color:var(--acc);padding:0 18px;min-height:0;height:0;overflow:visible;position:relative;top:-22px}
+.typing:not(:empty){display:inline-block;align-self:flex-end;background:var(--panel);border-radius:12px;padding:2px 10px;height:auto;margin:0 10px 4px;top:0;color:var(--acc);font-style:italic}
+.comp{display:flex;align-items:flex-end;gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--panel)}
+.comp .field{flex:1;display:flex;align-items:flex-end;background:var(--soft);border-radius:24px;padding:0 4px}
+.comp textarea{flex:1;min-height:46px;max-height:130px;resize:none;background:none;border-radius:24px;padding:12px 10px;unicode-bidi:plaintext}
+.comp textarea:focus{box-shadow:none}
+.comp .ib{color:var(--muted)}
+.comp .sendb{flex:none;width:48px;min-width:48px;min-height:48px;padding:0;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center}
+.sendb.recording{background:#e5484d}
+.recbar{flex:1;display:flex;align-items:center;gap:10px;min-height:46px;padding:0 12px;font-variant-numeric:tabular-nums}
+.recbar .dot{width:10px;height:10px;border-radius:50%;background:#e5484d;animation:pulse 1s infinite}
+.recbar span{flex:1}.recbar button{min-height:36px;padding:0 12px;background:none;color:var(--warn);font-size:15px}
+.vn{display:flex;align-items:center;gap:10px;min-width:220px;direction:ltr}
+.vn button{flex:none;width:40px;min-height:40px;height:40px;padding:0;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center}
+.bub.me .vn button{background:#fff;color:var(--acc)}
+.vn .bars{flex:1;display:flex;align-items:center;gap:2px;height:28px}
+.vn .bars i{flex:1;border-radius:2px;background:currentColor;opacity:.35}
+.vn .bars i.on{opacity:1}
+.vn small{font-size:12px;opacity:.8;font-variant-numeric:tabular-nums;min-width:32px}
+.call{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(60px + env(safe-area-inset-top)) 24px calc(48px + env(safe-area-inset-bottom));background:radial-gradient(120% 80% at 50% 20%,#2a4f9e,#0d1830 70%);color:#fff;text-align:center;animation:pop .2s ease-out}
+.call .cav{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#6fa0ff,var(--acc));display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 0 0 0 rgba(58,118,240,.6)}
+.call.ring .cav{animation:halo 1.6s infinite}
+@keyframes halo{70%{box-shadow:0 0 0 28px rgba(58,118,240,0)}100%{box-shadow:0 0 0 0 rgba(58,118,240,0)}}
+.call .cav svg{width:56px;height:56px}
+.call h2{font-size:26px;margin:0 0 6px;font-weight:600}
+.call p{margin:0;opacity:.8;font-variant-numeric:tabular-nums}
+.call .e2e{font-size:13px;opacity:.65;margin-top:10px}
+.call .cbtns{display:flex;gap:28px;justify-content:center;align-items:flex-start}
+.call .cbtns div{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;opacity:.9}
+.call .cb{width:68px;height:68px;min-height:68px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);color:#fff}
+.call .cb.red{background:#e5484d}.call .cb.green{background:#30a46c}
+.call .cb.on{background:#fff;color:#0d1830}
+.call .cb .slash{display:none}.call .cb.on .slash{display:inline}
+.prog{height:2px;background:var(--acc);width:0;transition:width .2s;position:relative;z-index:3}
 </style>
 <section class="screen" id="chat" hidden style="padding-bottom:0">
-  <div class="top" style="position:relative">
-    <div class="av" aria-hidden="true">🔒</div>
+  <div class="bar">
+    <div class="av" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
     <div class="who"><b>محادثة سرية</b><small id="st">جارٍ التحقق…</small></div>
-    <button class="ib" id="menuBtn" type="button" aria-label="القائمة">⋮</button>
+    <button class="ib" id="callBtn" type="button" aria-label="مكالمة صوتية"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button>
+    <button class="ib" id="menuBtn" type="button" aria-label="القائمة"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
     <div class="menu" id="menu" hidden>
-      <button type="button" id="showSafety">🛡️ رقم الأمان</button>
+      <button type="button" id="showSafety"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg> رقم الأمان</button>
       <hr>
-      <div style="font-size:13px;color:var(--muted);padding:4px 12px">⏱️ الرسائل المختفية</div>
+      <div class="lbl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg> الرسائل المختفية</div>
       <button type="button" data-ttl="0" class="sel">إيقاف</button>
       <button type="button" data-ttl="30">بعد ٣٠ ثانية</button>
       <button type="button" data-ttl="300">بعد ٥ دقائق</button>
       <button type="button" data-ttl="3600">بعد ساعة</button>
       <hr>
-      <button type="button" id="endBtn" style="color:var(--acc2)">إنهاء المحادثة ومسحها</button>
+      <button type="button" id="endBtn" data-l="إنهاء المحادثة ومسحها"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg> إنهاء المحادثة ومسحها</button>
     </div>
   </div>
   <div class="prog" id="prog"></div>
-  <div class="banner" id="safety">رقم الأمان: <b id="sn">—</b><br>قارنه مع صاحبك بصوتك؛ إن تطابق فاتصالكما آمن.</div>
+  <div class="pin" id="safety"><span><b>رقم الأمان</b>قارنه مع صاحبك بصوتك — إن تطابق فاتصالكما آمن</span><code id="sn">—</code></div>
   <div class="log" id="log" aria-live="polite"></div>
   <div class="typing" id="typing"></div>
   <div class="comp">
     <input type="file" id="pic" accept="image/*" hidden>
-    <button class="round" id="picBtn" type="button" aria-label="إرسال صورة">🖼️</button>
-    <textarea id="box" rows="1" placeholder="رسالة"></textarea>
-    <button class="round main" id="send" type="button" aria-label="إرسال">➤</button>
+    <div class="field">
+      <textarea id="box" rows="1" placeholder="رسالة"></textarea>
+      <div class="recbar" id="recbar" hidden><i class="dot"></i><span id="recT">0:00</span><button type="button" id="recCancel">إلغاء</button></div>
+      <button class="ib" id="picBtn" type="button" aria-label="إرسال صورة"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l8-8"/></svg></button>
+    </div>
+    <button class="sendb" id="micBtn" type="button" aria-label="رسالة صوتية"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <button class="sendb" id="send" type="button" aria-label="إرسال" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" style="transform:scaleX(-1)"><path d="M3.4 20.4l17.5-7.5a1 1 0 0 0 0-1.8L3.4 3.6a.8.8 0 0 0-1.1.9L4 11l9 1-9 1-1.7 6.5a.8.8 0 0 0 1.1.9z"/></svg></button>
   </div>
 </section>
+
+<audio id="remote" autoplay playsinline></audio>
+<div class="call" id="call" hidden>
+  <div>
+    <div class="cav"><svg viewBox="0 0 24 24"  fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div>
+    <h2>مكالمة سرية</h2>
+    <p id="callSt">جارٍ الاتصال…</p>
+    <p class="e2e">🔒 مكالمة مباشرة مشفّرة من طرف لطرف</p>
+  </div>
+  <div class="cbtns">
+    <div id="muteW"><button class="cb" id="muteBtn" type="button" aria-label="كتم"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/><path class="slash" d="M4 4l16 16"/></svg></button>كتم</div>
+    <div><button class="cb red" id="hangBtn" type="button" aria-label="إنهاء المكالمة"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 9c-3.3 0-6.3.9-8.6 2.6-.6.4-.8 1.2-.5 1.9l1.2 2.4c.3.6 1 .9 1.7.7l3-1c.6-.2 1-.8.9-1.4l-.2-1.6a12 12 0 0 1 5 0l-.2 1.6c-.1.6.3 1.2.9 1.4l3 1c.7.2 1.4-.1 1.7-.7l1.2-2.4c.3-.7.1-1.5-.5-1.9C18.3 9.9 15.3 9 12 9z"/></svg></button><span id="hangL">إنهاء</span></div>
+    <div id="accW" hidden><button class="cb green" id="accBtn" type="button" aria-label="رد"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button>رد</div>
+  </div>
+</div>
 
 <script>
 {
@@ -213,6 +298,7 @@ async function decodeCode(tag, text) {
 function newPC() {
   const ice = $('stun').checked ? [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }] : [];
   pc = new RTCPeerConnection({ iceServers: ice });
+  pc.addEventListener('track', e => { if (e.track.kind === 'audio') $('remote').srcObject = e.streams[0] || new MediaStream([e.track]); });
   pc.addEventListener('connectionstatechange', () => {
     const s = pc.connectionState;
     if (s === 'failed') lost('تعذّر الاتصال. جرّبا مع تفعيل STUN، أو من شبكة أخرى.');
@@ -236,6 +322,7 @@ async function startHost() {
   myKeys = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveBits']);
   newPC();
   wire(pc.createDataChannel('sir', { ordered: true }));
+  pc.addTransceiver('audio', { direction: 'sendrecv' });
   await pc.setLocalDescription(await pc.createOffer());
   await gathered();
   $('offerOut').value = await encodeCode('O', pc.localDescription);
@@ -250,6 +337,7 @@ async function startGuest() {
     pc.addEventListener('datachannel', e => wire(e.channel));
     say(m, 'جارٍ إنشاء الرد…');
     await pc.setRemoteDescription(offer);
+    pc.getTransceivers().forEach(t => { if (t.receiver.track.kind === 'audio') t.direction = 'sendrecv'; });
     await pc.setLocalDescription(await pc.createAnswer());
     await gathered();
     $('answerOut').value = await encodeCode('A', pc.localDescription);
@@ -324,14 +412,21 @@ function handle(o) {
   switch (o.k) {
     case 'hi': if (!verified) { verified = true; setSt('متصل · مشفّر من طرف لطرف', true); sys('🔒 اتصال مباشر مشفّر. قارنا رقم الأمان للتأكد.'); send({ k: 'hi' }); } break;
     case 'm': bubble(o.id, String(o.s || ''), null, false, o.at, +o.ttl || 0); send({ k: 'ack', id: o.id }); break;
+    case 'call': if (callState === 'idle' && verified) incoming(); else send({ k: 'busy' }); break;
+    case 'accept': if (callState === 'outgoing') connected(); break;
+    case 'decline': if (callState === 'outgoing') endCall(false, 'رفض صاحبك المكالمة'); break;
+    case 'busy': if (callState === 'outgoing') endCall(false, 'صاحبك مشغول'); break;
+    case 'hang': if (callState !== 'idle') endCall(false); break;
+    case 'aud':
     case 'img': pieces.set(o.id, { meta: o, parts: new Array(Math.min(+o.n || 0, 2000)), got: 0 }); break;
     case 'ip': {
       const p = pieces.get(o.id); if (!p || o.i >= p.parts.length || p.parts[o.i]) break;
       p.parts[o.i] = o.d; p.got++;
       if (p.got === p.parts.length) {
         pieces.delete(o.id);
-        const type = /^image\/(jpeg|png|webp|gif)$/.test(p.meta.m) ? p.meta.m : 'image/jpeg';
-        try { bubble(o.id, '', new Blob([unb64u(p.parts.join(''))], { type }), false, p.meta.at, +p.meta.ttl || 0); send({ k: 'ack', id: o.id }); } catch (e) {}
+        const base = String(p.meta.m || '').split(';')[0];
+        const type = p.meta.k === 'aud' ? (/^audio\/(webm|ogg|mp4|mpeg|aac)$/.test(base) ? p.meta.m : 'audio/webm') : (/^image\/(jpeg|png|webp|gif)$/.test(base) ? base : 'image/jpeg');
+        try { bubble(o.id, '', new Blob([unb64u(p.parts.join(''))], { type }), false, p.meta.at, +p.meta.ttl || 0, +p.meta.dur || 0); send({ k: 'ack', id: o.id }); } catch (e) {}
       }
       break;
     }
@@ -348,9 +443,10 @@ const log = $('log');
 function sys(t) { const d = document.createElement('div'); d.className = 'sys'; d.textContent = t; log.append(d); log.scrollTop = log.scrollHeight; }
 function setSt(t, on) { const s = $('st'); s.textContent = t; s.className = on ? 'on' : ''; }
 const time = at => new Date(at || Date.now()).toLocaleTimeString('ar', { hour: 'numeric', minute: '2-digit' });
-function bubble(id, text, blob, mine, at, life) {
+function bubble(id, text, blob, mine, at, life, dur) {
   const b = document.createElement('div'); b.className = 'bub' + (mine ? ' me' : '');
-  if (blob) { const u = URL.createObjectURL(blob); urls.add(u); const im = new Image(); im.alt = 'صورة'; im.src = u; im.onload = () => log.scrollTop = log.scrollHeight; b.append(im); }
+  if (blob && blob.type.startsWith('audio')) b.append(voice(blob, dur || 0, id));
+  else if (blob) { const u = URL.createObjectURL(blob); urls.add(u); const im = new Image(); im.alt = 'صورة'; im.src = u; im.onload = () => log.scrollTop = log.scrollHeight; b.append(im); }
   if (text) b.append(document.createTextNode(text));
   const meta = document.createElement('span'); meta.className = 'meta';
   meta.textContent = (life ? '⏱️ ' : '') + time(at) + ' ';
@@ -367,7 +463,7 @@ function openChat() {
 async function sendText() {
   const s = $('box').value.trim(); if (!s || !verified) return;
   const id = rid(), at = Date.now();
-  if (await send({ k: 'm', id, s, at, ttl })) { bubble(id, s, null, true, at, ttl); $('box').value = ''; size(); tyOff(); }
+  if (await send({ k: 'm', id, s, at, ttl })) { bubble(id, s, null, true, at, ttl); $('box').value = ''; size(); tyOff(); toggleComposer(); }
 }
 function size() { const b = $('box'); b.style.height = 'auto'; b.style.height = Math.min(130, b.scrollHeight + 3) + 'px'; }
 let tyOn = false, tyT = 0;
@@ -389,16 +485,157 @@ $('pic').addEventListener('change', async () => {
   const f = $('pic').files[0]; $('pic').value = ''; if (!f || !verified) return;
   try {
     const blob = await prepImage(f);
-    const d = b64u(new Uint8Array(await blob.arrayBuffer())), PART = 12000, n = Math.ceil(d.length / PART);
-    const id = rid(), at = Date.now(), life = ttl;
-    await send({ k: 'img', id, m: blob.type, n, at, ttl: life });
-    for (let i = 0; i < n; i++) {
-      await send({ k: 'ip', id, i, d: d.slice(i * PART, (i + 1) * PART) });
-      $('prog').style.width = Math.round((i + 1) / n * 100) + '%';
-    }
-    setTimeout(() => $('prog').style.width = '0', 400);
+    const { id, at, life } = await sendBlob('img', blob);
     bubble(id, '', blob, true, at, life);
   } catch (e) { sys('تعذّر إرسال الصورة'); $('prog').style.width = '0'; }
+});
+
+async function sendBlob(kind, blob, extra) {
+  const d = b64u(new Uint8Array(await blob.arrayBuffer())), PART = 12000, n = Math.ceil(d.length / PART);
+  const id = rid(), at = Date.now(), life = ttl;
+  await send(Object.assign({ k: kind, id, m: blob.type, n, at, ttl: life }, extra || {}));
+  for (let i = 0; i < n; i++) {
+    await send({ k: 'ip', id, i, d: d.slice(i * PART, (i + 1) * PART) });
+    $('prog').style.width = Math.round((i + 1) / n * 100) + '%';
+  }
+  setTimeout(() => $('prog').style.width = '0', 400);
+  return { id, at, life };
+}
+
+// ---------- voice notes ----------
+const fmtT = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const PLAY = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+const PAUSE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+function voice(blob, dur, id) {
+  const w = document.createElement('div'); w.className = 'vn';
+  const btn = document.createElement('button'); btn.type = 'button'; btn.innerHTML = PLAY; btn.setAttribute('aria-label', 'تشغيل');
+  const bars = document.createElement('div'); bars.className = 'bars';
+  let seed = 0; for (const c of String(id)) seed = (seed * 31 + c.charCodeAt(0)) >>> 0;
+  const N = 28, list = [];
+  for (let i = 0; i < N; i++) { seed = (seed * 1103515245 + 12345) >>> 0; const el = document.createElement('i'); el.style.height = (25 + (seed % 75)) + '%'; bars.append(el); list.push(el); }
+  const t = document.createElement('small'); t.textContent = fmtT(dur);
+  const u = URL.createObjectURL(blob); urls.add(u);
+  const a = new Audio(u); a.preload = 'metadata';
+  a.addEventListener('timeupdate', () => { const d = isFinite(a.duration) && a.duration ? a.duration : dur || 1; const k = Math.round(a.currentTime / d * N); list.forEach((el, i) => el.classList.toggle('on', i < k)); t.textContent = fmtT(a.currentTime); });
+  a.addEventListener('ended', () => { btn.innerHTML = PLAY; list.forEach(el => el.classList.remove('on')); t.textContent = fmtT(dur); });
+  btn.addEventListener('click', () => { if (a.paused) { document.querySelectorAll('audio.vn-a').forEach(x => x !== a && x.pause()); a.play().catch(() => {}); btn.innerHTML = PAUSE; } else { a.pause(); btn.innerHTML = PLAY; } });
+  a.classList.add('vn-a');
+  bars.addEventListener('click', e => { const r = bars.getBoundingClientRect(); const d = isFinite(a.duration) && a.duration ? a.duration : dur; if (d) a.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * d; });
+  w.append(btn, bars, t);
+  return w;
+}
+let rec = null, recChunks = [], recStart = 0, recTimer = 0, recStream = null;
+function toggleComposer() { const has = !!$('box').value.trim(); $('send').hidden = !has || !!rec; $('micBtn').hidden = has && !rec; }
+$('box').addEventListener('input', toggleComposer);
+function recUI(on) {
+  $('recbar').hidden = !on; $('box').hidden = on; $('picBtn').hidden = on;
+  $('micBtn').classList.toggle('recording', on);
+  $('micBtn').innerHTML = on ? SENDICON : MICICON;
+}
+const MICICON = $('micBtn').innerHTML, SENDICON = $('send').innerHTML;
+async function startRec() {
+  if (!verified) return;
+  if (callState !== 'idle') { sys('لا يمكن التسجيل أثناء المكالمة'); return; }
+  try { recStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+  catch (e) { sys('🎙️ لم يُسمح باستخدام الميكروفون'); return; }
+  const mt = ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/mp4', 'audio/webm'].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
+  try { rec = new MediaRecorder(recStream, mt ? { mimeType: mt, audioBitsPerSecond: 32000 } : {}); } catch (e) { stopStream(); sys('هذا المتصفح لا يدعم التسجيل'); return; }
+  recChunks = []; rec.ondataavailable = e => e.data.size && recChunks.push(e.data);
+  rec.start(250); recStart = Date.now(); recUI(true); toggleComposer();
+  $('recT').textContent = '0:00';
+  recTimer = setInterval(() => { const s = (Date.now() - recStart) / 1000; $('recT').textContent = fmtT(s); if (s >= 300) finishRec(true); }, 250);
+}
+function stopStream() { if (recStream) recStream.getTracks().forEach(t => t.stop()); recStream = null; }
+function finishRec(sendIt) {
+  if (!rec) return;
+  clearInterval(recTimer);
+  const r = rec, dur = (Date.now() - recStart) / 1000;
+  r.onstop = async () => {
+    stopStream();
+    if (!sendIt || dur < 0.6) return;
+    const blob = new Blob(recChunks, { type: (r.mimeType || 'audio/webm') });
+    try { const { id, at, life } = await sendBlob('aud', blob, { dur: Math.round(dur) }); bubble(id, '', blob, true, at, life, Math.round(dur)); }
+    catch (e) { sys('تعذّر إرسال الرسالة الصوتية'); }
+  };
+  try { r.stop(); } catch (e) { stopStream(); }
+  rec = null; recUI(false); toggleComposer();
+}
+$('micBtn').addEventListener('click', () => rec ? finishRec(true) : startRec());
+$('recCancel').addEventListener('click', () => finishRec(false));
+
+// ---------- voice calls (WebRTC audio, DTLS-SRTP, peer to peer) ----------
+let callState = 'idle', micStream = null, callStart = 0, callTick = 0, ringTimer = 0, actx = null, ringOsc = null, callTimeout = 0;
+const audioSender = () => { const t = pc && pc.getTransceivers().find(x => x.receiver.track.kind === 'audio'); return t && t.sender; };
+document.addEventListener('pointerdown', () => { try { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch (e) {} });
+function tone(pattern) {
+  stopTone(); if (!actx) return;
+  const beep = () => {
+    pattern.forEach(([f, start, len]) => {
+      const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = f; o.connect(g); g.connect(actx.destination);
+      const t0 = actx.currentTime + start; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.12, t0 + 0.02); g.gain.setValueAtTime(0.12, t0 + len - 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t0 + len);
+      o.start(t0); o.stop(t0 + len + 0.02);
+    });
+  };
+  beep(); ringOsc = setInterval(beep, 3000);
+}
+function stopTone() { clearInterval(ringOsc); ringOsc = null; if (navigator.vibrate) navigator.vibrate(0); }
+function showCall(st, mode) {
+  $('call').hidden = false; $('callSt').textContent = st;
+  $('call').classList.toggle('ring', mode !== 'active');
+  $('accW').hidden = mode !== 'incoming'; $('muteW').hidden = mode === 'incoming';
+  $('hangL').textContent = mode === 'incoming' ? 'رفض' : 'إنهاء';
+  $('muteBtn').classList.remove('on');
+}
+async function getMic() {
+  micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+  await audioSender().replaceTrack(micStream.getAudioTracks()[0]);
+}
+async function startCall() {
+  if (!verified || callState !== 'idle') return;
+  if (rec) finishRec(false);
+  callState = 'outgoing'; showCall('جارٍ الاتصال…', 'outgoing');
+  $('remote').play().catch(() => {});
+  try { await getMic(); } catch (e) { endCall(false, '🎙️ لم يُسمح باستخدام الميكروفون'); return; }
+  if (callState !== 'outgoing') return;
+  send({ k: 'call' }); tone([[440, 0, 0.4], [440, 0.6, 0.4]]);
+  callTimeout = setTimeout(() => { if (callState === 'outgoing') endCall(true, 'لم يرد صاحبك'); }, 45000);
+}
+function incoming() {
+  if (rec) finishRec(false);
+  callState = 'incoming'; showCall('مكالمة واردة…', 'incoming');
+  tone([[880, 0, 0.25], [660, 0.3, 0.25], [880, 0.6, 0.25]]);
+  if (navigator.vibrate) navigator.vibrate([400, 300, 400, 300, 400]);
+  callTimeout = setTimeout(() => { if (callState === 'incoming') { send({ k: 'decline' }); endCall(false, 'مكالمة فائتة'); } }, 45000);
+}
+async function acceptCall() {
+  if (callState !== 'incoming') return;
+  stopTone(); $('remote').play().catch(() => {});
+  try { await getMic(); } catch (e) { send({ k: 'decline' }); endCall(false, '🎙️ لم يُسمح باستخدام الميكروفون'); return; }
+  send({ k: 'accept' }); connected();
+}
+function connected() {
+  clearTimeout(callTimeout); stopTone();
+  callState = 'active'; callStart = Date.now(); showCall('0:00', 'active');
+  $('remote').play().catch(() => {});
+  callTick = setInterval(() => $('callSt').textContent = fmtT((Date.now() - callStart) / 1000), 500);
+}
+function endCall(notify, why) {
+  if (callState === 'idle') return;
+  const was = callState, secs = callStart ? (Date.now() - callStart) / 1000 : 0;
+  if (notify) send({ k: was === 'incoming' ? 'decline' : 'hang' });
+  callState = 'idle'; clearTimeout(callTimeout); clearInterval(callTick); stopTone(); callStart = 0;
+  try { const s = audioSender(); s && s.replaceTrack(null); } catch (e) {}
+  if (micStream) micStream.getTracks().forEach(t => t.stop()); micStream = null;
+  $('call').hidden = true;
+  sys(why || (was === 'active' ? '📞 انتهت المكالمة · ' + fmtT(secs) : '📞 أُلغيت المكالمة'));
+}
+$('callBtn').addEventListener('click', startCall);
+$('accBtn').addEventListener('click', acceptCall);
+$('hangBtn').addEventListener('click', () => endCall(true));
+$('muteBtn').addEventListener('click', () => {
+  if (!micStream) return;
+  const t = micStream.getAudioTracks()[0]; t.enabled = !t.enabled;
+  $('muteBtn').classList.toggle('on', !t.enabled);
 });
 
 // ---------- menu ----------
@@ -414,7 +651,7 @@ function setTtl(v, announce) {
 document.querySelectorAll('[data-ttl]').forEach(b => b.addEventListener('click', () => { setTtl(+b.dataset.ttl, true); $('menu').hidden = true; }));
 let endArm = 0;
 $('endBtn').addEventListener('click', async () => {
-  if (Date.now() - endArm > 3000) { endArm = Date.now(); $('endBtn').textContent = 'اضغط مرة أخرى للتأكيد'; setTimeout(() => $('endBtn').textContent = 'إنهاء المحادثة ومسحها', 3000); return; }
+  if (Date.now() - endArm > 3000) { endArm = Date.now(); $('endBtn').lastChild.textContent = ' اضغط مرة أخرى للتأكيد'; setTimeout(() => $('endBtn').lastChild.textContent = ' إنهاء المحادثة ومسحها', 3000); return; }
   try { await send({ k: 'bye' }); } catch (e) {}
   finish(true);
 });
@@ -422,6 +659,7 @@ $('endBtn').addEventListener('click', async () => {
 // ---------- lifecycle ----------
 function lost(t) {
   if (ended) return;
+  if (typeof endCall === 'function') { endCall(false); if (rec) finishRec(false); }
   if ($('chat').hidden) { say($('hostMsg'), t, 'err'); say($('guestMsg'), t, 'err'); return; }
   setSt('غير متصل', false); sys(t + ' لبدء محادثة جديدة: ⋮ ← إنهاء المحادثة.');
   verified = false;
@@ -432,6 +670,8 @@ function reset() {
   dc = null; pc = null;
 }
 function finish(goHome) {
+  if (callState !== 'idle') endCall(false);
+  if (rec) finishRec(false);
   ended = true;
   urls.forEach(u => URL.revokeObjectURL(u)); urls.clear();
   log.innerHTML = '';
@@ -443,10 +683,12 @@ function finish(goHome) {
 
 // ---------- copy / share ----------
 async function copy(el, btn) {
-  try { await navigator.clipboard.writeText(el.value); } catch (e) { el.select(); document.execCommand('copy'); }
+  if (window.Native) Native.copy(el.value);
+  else try { await navigator.clipboard.writeText(el.value); } catch (e) { el.select(); document.execCommand('copy'); }
   const t = btn.textContent; btn.textContent = 'نُسخ ✓'; setTimeout(() => btn.textContent = t, 1500);
 }
 async function share(el, btn) {
+  if (window.Native) { Native.share(el.value); return; }
   if (navigator.share) { try { await navigator.share({ text: el.value }); return; } catch (e) { if (e.name === 'AbortError') return; } }
   copy(el, btn);
 }
@@ -463,6 +705,11 @@ document.querySelectorAll('[data-home]').forEach(b => b.addEventListener('click'
 
 // invite in URL hash: open guest screen pre-filled (the hash never reaches any server)
 if (/^#SIR-O/.test(location.hash)) { $('offerIn').value = decodeURIComponent(location.hash.slice(1)); history.replaceState(null, '', location.pathname); show('guest'); }
+// codes shared into the app from another app (Android share sheet)
+window.sirIncoming = t => {
+  if (/SIR-O/.test(t) && $('chat').hidden) { reset(); show('guest'); $('answerCard').hidden = true; $('offerIn').value = t; say($('guestMsg'), 'وصل رمز الدعوة ✓ اضغط «إنشاء رمز الرد»', 'ok'); }
+  else if (/SIR-A/.test(t) && !$('host').hidden) { $('answerIn').value = t; say($('hostMsg'), 'وصل رمز الرد ✓ اضغط «اتصال»', 'ok'); }
+};
 if (!window.RTCPeerConnection) { $('goHost').disabled = true; $('goGuest').disabled = true; document.querySelector('.lead').textContent = 'هذا المتصفح لا يدعم الاتصال المباشر (WebRTC). افتح الصفحة في Chrome أو Safari أو Firefox.'; }
 }
 </script>
