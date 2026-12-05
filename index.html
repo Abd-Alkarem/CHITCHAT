@@ -117,17 +117,40 @@ details summary::after{content:"⌄";float:inline-end;color:var(--muted)}details
   <div class="bar"><button class="ib" data-home type="button" aria-label="رجوع"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><h2>محادثة جديدة</h2></div>
   <div class="scroll"><div class="col steps">
     <div class="step">
-      <div class="h"><span class="n">١</span>أرسل رابط الدعوة لصاحبك</div>
-      <p class="hint" style="margin:-4px 0 10px">يفتح الرابط فيظهر له رمز الرد مباشرة.</p>
-      <textarea class="code" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" id="offerOut" readonly placeholder="جارٍ إنشاء الرمز…"></textarea>
+      <div class="h"><span class="n">١</span>أرسل الرابط لصاحبك</div>
+      <input id="linkOut" type="text" readonly dir="ltr" placeholder="جارٍ إنشاء الرابط…" style="background:var(--bg);font:13px ui-monospace,Menlo,monospace">
       <div class="row"><button id="copyOffer" type="button">نسخ الرابط</button><button class="main" id="shareOffer" type="button">مشاركة الرابط</button></div>
+      <div class="wait" id="hostWait"><i></i><span id="hostWaitT">بانتظار أن يفتح صاحبك الرابط… أبقِ هذه الصفحة مفتوحة</span></div>
+      <p class="msg" id="hostMsg"></p>
+    </div>
+    <div class="step" style="padding:0">
+      <details id="manual">
+        <summary style="padding:14px 16px">الطريقة اليدوية بالرموز (إن لم يعمل الرابط)</summary>
+        <div style="padding:0 16px 16px">
+          <p class="hint" style="margin:0 0 8px">أرسل هذا الرمز لصاحبك ليلصقه في «عندي رمز دعوة»، ثم الصق رده هنا.</p>
+          <textarea class="code" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" id="offerOut" readonly></textarea>
+          <div class="row"><button id="copyCode" type="button">نسخ الرمز</button></div>
+          <textarea class="code" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" id="answerIn" placeholder="الصق رد صاحبك هنا SIR-A…" style="margin-top:12px"></textarea>
+          <div class="row"><button id="pasteAns" type="button">لصق</button><button class="main" id="connectBtn" type="button">اتصال</button></div>
+        </div>
+      </details>
+    </div>
+  </div></div>
+</section>
+
+<section class="screen" id="join" hidden>
+  <div class="bar"><button class="ib" data-home type="button" aria-label="رجوع"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><h2>دعوة لمحادثة سرية</h2></div>
+  <div class="scroll"><div class="col steps">
+    <div class="hero" style="padding:28px 0 18px">
+      <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+      <h1 style="font-size:24px">وصلتك دعوة 🔒</h1>
+      <p class="lead">محادثة مباشرة مشفّرة بينك وبين صاحب الرابط.</p>
     </div>
     <div class="step">
-      <div class="h"><span class="n">٢</span>الصق الرد الذي يرسله لك</div>
-      <p class="hint" style="margin:-4px 0 10px">أو افتح رابط الرد في نفس المتصفح، فيُلصق هنا ويتصل وحده.</p>
-      <textarea class="code" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" id="answerIn" placeholder="SIR-A…"></textarea>
-      <div class="row" style="margin-top:10px"><button id="pasteAns" type="button">لصق</button><button class="main" id="connectBtn" type="button">اتصال</button></div>
-      <p class="msg" id="hostMsg"></p>
+      <label for="jpass" style="display:block;font-weight:600;margin-bottom:6px">كلمة السر الإضافية <span style="color:var(--muted);font-weight:400">(إن اتفقتما عليها)</span></label>
+      <input id="jpass" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="اتركها فارغة إن لم تتفقا على واحدة" style="background:var(--bg)">
+      <button class="main wide" id="joinBtn" type="button">انضمام</button>
+      <p class="msg" id="joinMsg"></p>
     </div>
   </div></div>
 </section>
@@ -284,7 +307,7 @@ details summary::after{content:"⌄";float:inline-end;color:var(--muted)}details
 {
 const $ = id => document.getElementById(id);
 const te = new TextEncoder(), td = new TextDecoder();
-const screens = ['home', 'host', 'guest', 'chat', 'relay'];
+const screens = ['home', 'host', 'guest', 'chat', 'relay', 'join'];
 function show(id) { screens.forEach(s => $(s).hidden = s !== id); }
 function say(el, t, k) { el.textContent = t; el.className = 'msg ' + (k || ''); }
 const b64u = b => { let s = ''; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode.apply(null, b.subarray(i, i + 32768)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
@@ -333,8 +356,50 @@ function gathered() {
 }
 const fp = sdp => (sdp.match(/a=fingerprint:\S+ (\S+)/) || [])[1] || '';
 
+// ---------- one-link signaling through a public relay (ntfy.sh) ----------
+// The relay only ever sees connection info encrypted with a key that lives in the link after '#'
+// (browsers never send that part anywhere), so it cannot read or alter it.
+const RELAY = window.SIR_RELAY || 'https://ntfy.sh';
+let linkKey = '', hostLink = '', es = null;
+async function packDesc(desc) {
+  const raw = te.encode(JSON.stringify({ t: desc.type, s: desc.sdp }));
+  if (window.CompressionStream) try { const z = await pipe(raw, CompressionStream); const o = new Uint8Array(z.length + 1); o[0] = 1; o.set(z, 1); return o; } catch (e) {}
+  const o = new Uint8Array(raw.length + 1); o[0] = 0; o.set(raw, 1); return o;
+}
+async function unpackDesc(u8) { let raw = u8.slice(1); if (u8[0] === 1) raw = await pipe(raw, DecompressionStream); const o = JSON.parse(td.decode(raw)); return { type: o.t, sdp: o.s }; }
+const sigKey = k => crypto.subtle.importKey('raw', unb64u(k), 'AES-GCM', false, ['encrypt', 'decrypt']);
+async function sealSig(kind, desc) {
+  const iv = crypto.getRandomValues(new Uint8Array(12)), body = await packDesc(desc);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: te.encode(kind) }, await sigKey(linkKey), body));
+  const all = new Uint8Array(12 + ct.length); all.set(iv); all.set(ct, 12);
+  return kind + ':' + b64u(all);
+}
+async function openSig(kind, msg) {
+  if (typeof msg !== 'string' || !msg.startsWith(kind + ':')) return null;
+  try { const raw = unb64u(msg.slice(2)); return await unpackDesc(new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(0, 12), additionalData: te.encode(kind) }, await sigKey(linkKey), raw.slice(12)))); }
+  catch (e) { return null; }
+}
+async function relayPost(topic, body) {
+  for (let i = 0; i < 3; i++) {
+    try { const r = await fetch(RELAY + '/' + topic, { method: 'POST', body, headers: { 'Content-Type': 'text/plain' } }); if (r.ok) return true; } catch (e) {}
+    await new Promise(r => setTimeout(r, 800 * (i + 1)));
+  }
+  return false;
+}
+function relaySub(topic, onMsg) {
+  relayClose();
+  es = new EventSource(RELAY + '/' + topic + '/sse?since=all');
+  es.onmessage = e => { try { const d = JSON.parse(e.data); if (d.event === 'message') onMsg(d.message); } catch (er) {} };
+}
+function relayClose() { if (es) { es.close(); es = null; } }
+const topicOf = room => 'sirr-' + room;
+
 async function startHost() {
-  reset(); show('host'); $('offerOut').value = ''; $('answerIn').value = ''; say($('hostMsg'), '');
+  reset(); show('host'); $('offerOut').value = ''; $('answerIn').value = ''; $('linkOut').value = ''; say($('hostMsg'), '');
+  $('hostWait').hidden = false; $('hostWaitT').textContent = 'جارٍ إنشاء الرابط…';
+  const room = b64u(crypto.getRandomValues(new Uint8Array(15)));
+  linkKey = b64u(crypto.getRandomValues(new Uint8Array(32)));
+  hostLink = BASE + '#J' + room + '.' + linkKey;
   myKeys = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveBits']);
   newPC();
   wire(pc.createDataChannel('sir', { ordered: true }));
@@ -342,7 +407,52 @@ async function startHost() {
   await pc.setLocalDescription(await pc.createOffer());
   await gathered();
   $('offerOut').value = await encodeCode('O', pc.localDescription);
+  $('linkOut').value = hostLink;
+  const topic = topicOf(room);
+  relaySub(topic, async msg => {
+    if (!pc || pc.remoteDescription) return;
+    const ans = await openSig('a', msg);
+    if (!ans || ans.type !== 'answer') return;
+    $('hostWaitT').textContent = 'صاحبك فتح الرابط… جارٍ الاتصال';
+    try { await pc.setRemoteDescription(ans); } catch (e) { say($('hostMsg'), 'تعذّر الاتصال — أنشئ رابطًا جديدًا', 'err'); }
+  });
+  if (await relayPost(topic, await sealSig('o', pc.localDescription))) $('hostWaitT').textContent = 'بانتظار أن يفتح صاحبك الرابط… أبقِ هذه الصفحة مفتوحة';
+  else { $('hostWait').hidden = true; say($('hostMsg'), 'تعذّر الوصول إلى خادم الربط. استخدم الطريقة اليدوية بالأسفل.', 'err'); $('manual').open = true; }
 }
+
+// guest side of the one-link flow
+let joinInfo = null;
+async function joinFromLink() {
+  if (!joinInfo || startGuest.busy) return;
+  startGuest.busy = true; $('joinBtn').disabled = true;
+  const m = $('joinMsg'); say(m, 'جارٍ الوصول إلى صاحبك…');
+  $('pass').value = $('jpass').value;
+  const { room, key } = joinInfo;
+  reset(); linkKey = key;
+  myKeys = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveBits']);
+  const topic = topicOf(room);
+  let got = false;
+  const t = setTimeout(() => { if (!got) { say(m, 'لم يُعثر على صاحب الدعوة. تأكد أن صفحته ما زالت مفتوحة، أو اطلب رابطًا جديدًا.', 'err'); $('joinBtn').disabled = false; startGuest.busy = false; relayClose(); } }, 20000);
+  relaySub(topic, async msg => {
+    if (got) return;
+    const offer = await openSig('o', msg);
+    if (!offer || offer.type !== 'offer') return;
+    got = true; clearTimeout(t);
+    try {
+      newPC();
+      pc.addEventListener('datachannel', e => wire(e.channel));
+      await pc.setRemoteDescription(offer);
+      pc.getTransceivers().forEach(x => { if (x.receiver.track.kind === 'audio') x.direction = 'sendrecv'; });
+      await pc.setLocalDescription(await pc.createAnswer());
+      await gathered();
+      say(m, 'جارٍ الاتصال…');
+      if (!await relayPost(topic, await sealSig('a', pc.localDescription))) { say(m, 'تعذّر الوصول إلى خادم الربط — جرّب الطريقة اليدوية', 'err'); }
+    } catch (e) { say(m, 'الرابط تالف أو انتهى — اطلب رابطًا جديدًا', 'err'); }
+    $('joinBtn').disabled = false; startGuest.busy = false;
+  });
+}
+$('joinBtn').addEventListener('click', joinFromLink);
+$('jpass').addEventListener('keydown', e => { if (e.key === 'Enter') joinFromLink(); });
 async function startGuest() {
   const m = $('guestMsg');
   if (startGuest.busy) return; startGuest.busy = true;
@@ -392,7 +502,7 @@ async function onFrame(data) {
       const shared = await crypto.subtle.deriveBits({ name: 'ECDH', public: peerKey }, myKeys.privateKey, 256);
       const fps = [fp(pc.localDescription.sdp), fp(pc.remoteDescription.sdp)].sort().join('|');
       const pks = [b64u(myPk), f.h].sort().join('|');
-      const salt = new Uint8Array(await crypto.subtle.digest('SHA-256', te.encode('sir-pass:' + $('pass').value.normalize('NFC').trim())));
+      const salt = new Uint8Array(await crypto.subtle.digest('SHA-256', te.encode('sir-pass:' + $('pass').value.normalize('NFC').trim() + (linkKey ? '|link:' + linkKey : ''))));
       const hk = await crypto.subtle.importKey('raw', shared, 'HKDF', false, ['deriveKey']);
       aes = await crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt, info: te.encode('sir-p2p-v1|' + fps + '|' + pks) }, hk, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
       const h = new Uint8Array(await crypto.subtle.digest('SHA-256', te.encode('sir-safety|' + fps + '|' + pks)));
@@ -473,6 +583,7 @@ function bubble(id, text, blob, mine, at, life, dur) {
   if (life) setTimeout(() => { b.classList.add('gone'); setTimeout(() => { b.querySelectorAll('img').forEach(i => { URL.revokeObjectURL(i.src); urls.delete(i.src); }); b.remove(); sent.delete(id); }, 400); }, life * 1000);
 }
 function openChat() {
+  relayClose();
   show('chat'); log.innerHTML = ''; $('typing').textContent = '';
   setSt('جارٍ التحقق من المفاتيح…', false);
   setTimeout(() => { if (!verified && !ended) setSt('⚠️ لم يكتمل التحقق', false); }, 8000);
@@ -683,6 +794,7 @@ function lost(t) {
   verified = false;
 }
 function reset() {
+  relayClose(); linkKey = ''; hostLink = '';
   ended = false; verified = false; aes = null; myKeys = null; ttl = 0; pieces.clear(); sent.clear();
   try { dc && dc.close(); } catch (e) {} try { pc && pc.close(); } catch (e) {}
   dc = null; pc = null;
@@ -714,10 +826,11 @@ async function shareText(text, btn) {
   if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e.name === 'AbortError') return; } }
   copyText(text, btn);
 }
-const inviteMsg = () => 'انضم لمحادثتي السرية في «سِرّ» 🔒\n' + linkOf($('offerOut').value);
+const inviteMsg = () => 'انضم لمحادثتي السرية في «سِرّ» 🔒\n' + (hostLink || linkOf($('offerOut').value));
 const answerMsg = () => 'هذا ردي — افتحه في نفس المتصفح الذي أنشأت منه الدعوة:\n' + linkOf($('answerOut').value);
-$('copyOffer').addEventListener('click', e => $('offerOut').value && copyText(linkOf($('offerOut').value), e.currentTarget));
-$('shareOffer').addEventListener('click', e => $('offerOut').value && shareText(inviteMsg(), e.currentTarget));
+$('copyOffer').addEventListener('click', e => $('linkOut').value && copyText(hostLink, e.currentTarget));
+$('shareOffer').addEventListener('click', e => $('linkOut').value && shareText(inviteMsg(), e.currentTarget));
+$('copyCode').addEventListener('click', e => $('offerOut').value && copyText($('offerOut').value, e.currentTarget));
 $('copyAnswer').addEventListener('click', e => copyText(linkOf($('answerOut').value), e.currentTarget));
 $('shareAnswer').addEventListener('click', e => shareText(answerMsg(), e.currentTarget));
 $('gpass').addEventListener('input', () => { $('pass').value = $('gpass').value; });
@@ -747,6 +860,8 @@ document.querySelectorAll('[data-home]').forEach(b => b.addEventListener('click'
 // invite / reply links (the part after '#' never reaches any server)
 (function fromLink() {
   const h = decodeURIComponent(location.hash.slice(1));
+  const j = h.match(/^J([A-Za-z0-9_-]{16,40})\.([A-Za-z0-9_-]{43})$/);
+  if (j) { history.replaceState(null, '', location.pathname); joinInfo = { room: j[1], key: j[2] }; show('join'); $('jpass').value = $('pass').value; setTimeout(() => $('jpass').focus(), 100); return; }
   if (!/^SIR-[OA]/i.test(h)) return;
   history.replaceState(null, '', location.pathname);
   if (/^SIR-O/i.test(h)) {
@@ -771,6 +886,8 @@ document.querySelectorAll('[data-home]').forEach(b => b.addEventListener('click'
 })();
 // codes shared into the app from another app (Android share sheet)
 window.sirIncoming = t => {
+  const j = String(t).match(/J([A-Za-z0-9_-]{16,40})\.([A-Za-z0-9_-]{43})/);
+  if (j && $('chat').hidden) { reset(); joinInfo = { room: j[1], key: j[2] }; show('join'); return; }
   if (/SIR-O/i.test(t) && $('chat').hidden) { reset(); show('guest'); $('answerCard').hidden = true; $('offerIn').value = t; say($('guestMsg'), 'وصلتك دعوة ✓ جارٍ إنشاء الرد…', 'ok'); startGuest(); }
   else if (/SIR-A/i.test(t) && !$('host').hidden) { takeAnswer(t); }
 };
