@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1720">
+<meta name="referrer" content="no-referrer">
+<title>سِرّ — محادثة مباشرة</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f4,#0f1720);--panel:light-dark(#ffffff,#16212c);--ink:light-dark(#111a24,#e8edf2);--muted:light-dark(#5d6b7a,#8d9bab);--line:light-dark(#dde3e9,#24323f);--acc:#b3261e;--acc2:light-dark(#8f1d17,#e0574e);--me:light-dark(#b3261e,#9c2019);--them:light-dark(#ffffff,#1f2d3a);--wall:light-dark(#e6eaee,#0b121a);--ok:light-dark(#1f7a4a,#4fd08b)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow:hidden}
+[hidden]{display:none!important}
+button{font:600 16px inherit;font-family:inherit;min-height:46px;padding:0 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled{opacity:.5}
+button:focus-visible,textarea:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+textarea,input[type=password],input[type=text]{width:100%;font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:11px 14px}
+.code{font:13px/1.45 ui-monospace,Menlo,monospace;direction:ltr;text-align:left;height:96px;resize:none;word-break:break-all}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.scroll{flex:1;overflow-y:auto;padding:24px max(5vw,16px)}
+.col{max-width:520px;margin:0 auto}
+h1{font-size:34px;line-height:1.1;margin:14px 0 6px}
+h2{font-size:22px;margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>button{flex:1}
+label{display:block;font-weight:600;margin-bottom:6px}
+.hint{font-size:14px;color:var(--muted);margin:6px 0 0}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;color:var(--muted);margin-top:12px}
+.chk input{width:20px;height:20px;accent-color:var(--acc);flex:none;margin-top:3px}
+.step{display:flex;gap:12px;align-items:flex-start}
+.step b.n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:15px}
+.msg{font-size:15px;min-height:1.4em;margin:8px 0 0}.msg.err{color:var(--acc2)}.msg.ok{color:var(--ok)}
+.back{background:none;border:0;min-height:40px;padding:0 4px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<style>
+.logo{width:76px;height:76px}
+.big{display:flex;align-items:center;gap:14px;width:100%;text-align:start;min-height:72px;padding:12px 16px}
+.big span{display:block}.big small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.big .ic{font-size:26px;flex:none}
+details{color:var(--muted);font-size:15px}details summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:40px;display:flex;align-items:center}
+</style>
+<section class="screen" id="home">
+  <div class="scroll"><div class="col">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M32 3c4 0 6 4 10 5s8-1 10 3 0 7 2 10 6 5 5 9-4 6-4 10 2 8-1 10-7 1-10 3-5 7-9 7-6-4-10-5-8 1-10-3 0-7-2-10-6-5-5-9 4-6 4-10-2-8 1-10 7-1 10-3 5-7 9-7z" fill="#b3261e"/>
+      <circle cx="32" cy="32" r="17" fill="none" stroke="#7d1812" stroke-width="2"/>
+      <path d="M22 26h20a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H31l-6 5v-5h-3a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3z" fill="#fff"/>
+    </svg>
+    <h1>سِرّ</h1>
+    <p class="lead">محادثة مباشرة بين جهازك وجهاز صاحبك. بلا حساب، بلا سيرفر يحفظ شيئًا، وكل شيء يُمحى حين تُغلق.</p>
+    <div class="stack">
+      <button class="big main" id="goHost" type="button"><span class="ic">✉️</span><span>محادثة جديدة<small style="color:#ffd9d6">أنشئ رمز دعوة وأرسله لصاحبك</small></span></button>
+      <button class="big" id="goGuest" type="button"><span class="ic">🔑</span><span>عندي رمز دعوة<small>الصق الرمز الذي وصلك</small></span></button>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <label for="pass">كلمة سر إضافية (اختياري)</label>
+      <input id="pass" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="اكتباها أنتما الاثنان بنفس الشكل">
+      <p class="hint">طبقة حماية ثانية: لو اعترض أحدٌ رموز الدعوة لن يستطيع الدخول بدونها.</p>
+      <label class="chk"><input type="checkbox" id="stun" checked><span>الاتصال عبر الإنترنت (STUN). اتركه مفعّلًا إن لم تكونا على نفس الواي فاي. خادم STUN يعرف عنوان IP فقط، ولا يرى الرسائل.</span></label>
+    </div>
+    <details>
+      <summary>كيف يعمل؟</summary>
+      <p>١) تنشئ رمز دعوة وترسله لصاحبك بأي تطبيق. ٢) يلصقه عنده فيظهر له رمز رد يرسله لك. ٣) تلصق الرد، فيتصل الجهازان مباشرة.</p>
+      <p>الرسائل تمر من جهاز إلى جهاز بتشفير DTLS، وفوقه طبقة ثانية: مفاتيح ECDH جديدة لكل جلسة + كلمة السر الإضافية ← AES-256-GCM. المفاتيح تعيش في الذاكرة فقط وتُمحى بالخروج، فلا يمكن فك جلسة قديمة حتى لو سُرق الجهاز لاحقًا.</p>
+      <p>قارن «رقم الأمان» مع صاحبك بمكالمة أو وجهًا لوجه: إن تطابق فلا أحد في المنتصف.</p>
+    </details>
+  </div></div>
+</section>
+
+<!-- ============ HOST ============ -->
+<section class="screen" id="host" hidden>
+  <div class="scroll"><div class="col">
+    <button class="back" data-home type="button">→ رجوع</button>
+    <h2>محادثة جديدة</h2>
+    <div class="card stack">
+      <div class="step"><b class="n">١</b><div style="flex:1">
+        <label for="offerOut">أرسل رمز الدعوة لصاحبك</label>
+        <textarea class="code" id="offerOut" readonly placeholder="جارٍ إنشاء الرمز…"></textarea>
+        <div class="row" style="margin-top:8px"><button id="copyOffer" type="button">نسخ</button><button id="shareOffer" type="button">مشاركة</button></div>
+      </div></div>
+    </div>
+    <div class="card stack">
+      <div class="step"><b class="n">٢</b><div style="flex:1">
+        <label for="answerIn">الصق رمز الرد الذي يرسله لك</label>
+        <textarea class="code" id="answerIn" placeholder="SIR-A…"></textarea>
+        <button class="main" id="connectBtn" type="button" style="width:100%;margin-top:8px">اتصال</button>
+        <p class="msg" id="hostMsg"></p>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ GUEST ============ -->
+<section class="screen" id="guest" hidden>
+  <div class="scroll"><div class="col">
+    <button class="back" data-home type="button">→ رجوع</button>
+    <h2>الانضمام لمحادثة</h2>
+    <div class="card stack">
+      <div class="step"><b class="n">١</b><div style="flex:1">
+        <label for="offerIn">الصق رمز الدعوة</label>
+        <textarea class="code" id="offerIn" placeholder="SIR-O…"></textarea>
+        <button class="main" id="answerBtn" type="button" style="width:100%;margin-top:8px">إنشاء رمز الرد</button>
+        <p class="msg" id="guestMsg"></p>
+      </div></div>
+    </div>
+    <div class="card stack" id="answerCard" hidden>
+      <div class="step"><b class="n">٢</b><div style="flex:1">
+        <label for="answerOut">أرسل رمز الرد لصاحبك</label>
+        <textarea class="code" id="answerOut" readonly></textarea>
+        <div class="row" style="margin-top:8px"><button id="copyAnswer" type="button">نسخ</button><button id="shareAnswer" type="button">مشاركة</button></div>
+        <p class="hint">⏳ بانتظار أن يلصقه صاحبك… أبقِ هذه الصفحة مفتوحة.</p>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ CHAT ============ -->
+<style>
+#chat{background:var(--wall)}
+.top{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+.av{width:42px;height:42px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:#fff;font-size:20px;flex:none}
+.who{flex:1;line-height:1.25}.who b{display:block}.who small{color:var(--muted);font-size:13px}
+.who small.on{color:var(--ok)}
+.ib{min-height:42px;min-width:42px;padding:0;border:0;background:none;font-size:20px;border-radius:50%}
+.menu{position:absolute;inset-inline-end:10px;top:58px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px;z-index:5;box-shadow:0 12px 30px rgba(0,0,0,.25);min-width:230px}
+.menu button{display:block;width:100%;border:0;text-align:start;font-weight:400;min-height:44px;border-radius:10px}
+.menu button.sel{color:var(--acc2);font-weight:700}
+.menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+.banner{background:var(--panel);margin:10px auto 0;border-radius:12px;padding:8px 14px;font-size:14px;color:var(--muted);text-align:center;max-width:90%;border:1px solid var(--line)}
+.banner b{color:var(--ink);font-family:ui-monospace,Menlo,monospace;letter-spacing:.06em;direction:ltr;display:inline-block}
+.log{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:4px;overscroll-behavior:contain}
+.bub{max-width:min(78%,480px);padding:7px 11px 5px;border-radius:18px;background:var(--them);align-self:flex-end;box-shadow:0 1px 0 rgba(0,0,0,.08);white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;animation:pop .18s ease-out}
+.bub.me{background:var(--me);color:#fff;align-self:flex-start}
+.bub .meta{display:block;font-size:11px;opacity:.7;text-align:end;white-space:nowrap;margin-top:2px}
+.bub img{display:block;max-width:100%;max-height:320px;border-radius:12px;margin:2px 0}
+.bub.gone{opacity:.0;transform:scale(.9);transition:.4s}
+.sys{align-self:center;font-size:13px;color:var(--muted);background:var(--panel);padding:3px 12px;border-radius:999px;margin:6px 0}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.typing{font-size:13px;color:var(--muted);padding:0 16px;min-height:20px}
+.comp{display:flex;align-items:flex-end;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line)}
+.comp textarea{flex:1;min-height:44px;max-height:130px;resize:none;border-radius:22px;padding:10px 16px;unicode-bidi:plaintext}
+.comp .round{flex:none;width:44px;min-height:44px;padding:0;border-radius:50%;font-size:19px}
+.prog{height:3px;background:var(--acc);width:0;transition:width .2s}
+</style>
+<section class="screen" id="chat" hidden style="padding-bottom:0">
+  <div class="top" style="position:relative">
+    <div class="av" aria-hidden="true">🔒</div>
+    <div class="who"><b>محادثة سرية</b><small id="st">جارٍ التحقق…</small></div>
+    <button class="ib" id="menuBtn" type="button" aria-label="القائمة">⋮</button>
+    <div class="menu" id="menu" hidden>
+      <button type="button" id="showSafety">🛡️ رقم الأمان</button>
+      <hr>
+      <div style="font-size:13px;color:var(--muted);padding:4px 12px">⏱️ الرسائل المختفية</div>
+      <button type="button" data-ttl="0" class="sel">إيقاف</button>
+      <button type="button" data-ttl="30">بعد ٣٠ ثانية</button>
+      <button type="button" data-ttl="300">بعد ٥ دقائق</button>
+      <button type="button" data-ttl="3600">بعد ساعة</button>
+      <hr>
+      <button type="button" id="endBtn" style="color:var(--acc2)">إنهاء المحادثة ومسحها</button>
+    </div>
+  </div>
+  <div class="prog" id="prog"></div>
+  <div class="banner" id="safety">رقم الأمان: <b id="sn">—</b><br>قارنه مع صاحبك بصوتك؛ إن تطابق فاتصالكما آمن.</div>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="typing" id="typing"></div>
+  <div class="comp">
+    <input type="file" id="pic" accept="image/*" hidden>
+    <button class="round" id="picBtn" type="button" aria-label="إرسال صورة">🖼️</button>
+    <textarea id="box" rows="1" placeholder="رسالة"></textarea>
+    <button class="round main" id="send" type="button" aria-label="إرسال">➤</button>
+  </div>
+</section>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const te = new TextEncoder(), td = new TextDecoder();
+const screens = ['home', 'host', 'guest', 'chat'];
+function show(id) { screens.forEach(s => $(s).hidden = s !== id); }
+function say(el, t, k) { el.textContent = t; el.className = 'msg ' + (k || ''); }
+const b64u = b => { let s = ''; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode.apply(null, b.subarray(i, i + 32768)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const unb64u = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); };
+const rid = () => b64u(crypto.getRandomValues(new Uint8Array(9)));
+
+let pc = null, dc = null, myKeys = null, aes = null, verified = false, ttl = 0, ended = false;
+const pieces = new Map(), urls = new Set();
+
+// ---------- signaling codes ----------
+async function pipe(u8, T) { return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new T('deflate-raw'))).arrayBuffer()); }
+async function encodeCode(tag, desc) {
+  const raw = te.encode(JSON.stringify({ t: desc.type, s: desc.sdp }));
+  if (window.CompressionStream) try { return 'SIR-' + tag + 'z:' + b64u(await pipe(raw, CompressionStream)); } catch (e) {}
+  return 'SIR-' + tag + 'p:' + b64u(raw);
+}
+async function decodeCode(tag, text) {
+  const m = text.replace(/\s+/g, '').match(new RegExp('SIR-' + tag + '([zp]):([A-Za-z0-9_-]+)'));
+  if (!m) throw new Error('nocode');
+  let raw = unb64u(m[2]);
+  if (m[1] === 'z') raw = await pipe(raw, DecompressionStream);
+  const o = JSON.parse(td.decode(raw));
+  return { type: o.t, sdp: o.s };
+}
+function newPC() {
+  const ice = $('stun').checked ? [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }] : [];
+  pc = new RTCPeerConnection({ iceServers: ice });
+  pc.addEventListener('connectionstatechange', () => {
+    const s = pc.connectionState;
+    if (s === 'failed') lost('تعذّر الاتصال. جرّبا مع تفعيل STUN، أو من شبكة أخرى.');
+    if (s === 'closed') lost('انقطع الاتصال.');
+    if (s === 'disconnected' && verified) setSt('الاتصال ضعيف… جارٍ المحاولة', false);
+    if (s === 'connected' && verified) setSt('متصل · مشفّر من طرف لطرف', true);
+  });
+  return pc;
+}
+function gathered() {
+  return new Promise(r => {
+    if (pc.iceGatheringState === 'complete') return r();
+    const t = setTimeout(r, 5000);
+    pc.addEventListener('icegatheringstatechange', () => { if (pc.iceGatheringState === 'complete') { clearTimeout(t); r(); } });
+  });
+}
+const fp = sdp => (sdp.match(/a=fingerprint:\S+ (\S+)/) || [])[1] || '';
+
+async function startHost() {
+  reset(); show('host'); $('offerOut').value = ''; $('answerIn').value = ''; say($('hostMsg'), '');
+  myKeys = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveBits']);
+  newPC();
+  wire(pc.createDataChannel('sir', { ordered: true }));
+  await pc.setLocalDescription(await pc.createOffer());
+  await gathered();
+  $('offerOut').value = await encodeCode('O', pc.localDescription);
+}
+async function startGuest() {
+  const m = $('guestMsg');
+  try {
+    const offer = await decodeCode('O', $('offerIn').value);
+    reset();
+    myKeys = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveBits']);
+    newPC();
+    pc.addEventListener('datachannel', e => wire(e.channel));
+    say(m, 'جارٍ إنشاء الرد…');
+    await pc.setRemoteDescription(offer);
+    await pc.setLocalDescription(await pc.createAnswer());
+    await gathered();
+    $('answerOut').value = await encodeCode('A', pc.localDescription);
+    $('answerCard').hidden = false; say(m, 'تم ✓ أرسل رمز الرد لصاحبك', 'ok');
+  } catch (e) { say(m, e.message === 'nocode' ? 'هذا ليس رمز دعوة. يجب أن يبدأ بـ SIR-O' : 'الرمز ناقص أو تالف — انسخه كاملًا', 'err'); }
+}
+async function hostConnect() {
+  const m = $('hostMsg');
+  try {
+    const ans = await decodeCode('A', $('answerIn').value);
+    say(m, 'جارٍ الاتصال…');
+    await pc.setRemoteDescription(ans);
+  } catch (e) { say(m, e.message === 'nocode' ? 'هذا ليس رمز رد. يجب أن يبدأ بـ SIR-A' : 'تعذّر استخدام الرمز — ربما انتهت الدعوة، أنشئ واحدة جديدة', 'err'); }
+}
+
+// ---------- secure channel ----------
+function wire(ch) {
+  dc = ch; dc.binaryType = 'arraybuffer';
+  dc.bufferedAmountLowThreshold = 256 * 1024;
+  dc.addEventListener('open', async () => {
+    const pk = new Uint8Array(await crypto.subtle.exportKey('raw', myKeys.publicKey));
+    dc.send(JSON.stringify({ h: b64u(pk) }));
+    openChat();
+  });
+  dc.addEventListener('message', e => onFrame(e.data));
+  dc.addEventListener('close', () => lost('انتهت المحادثة.'));
+}
+async function onFrame(data) {
+  let f; try { f = JSON.parse(data); } catch (e) { return; }
+  if (f.h && !aes) {
+    try {
+      const peerPk = unb64u(f.h), myPk = new Uint8Array(await crypto.subtle.exportKey('raw', myKeys.publicKey));
+      const peerKey = await crypto.subtle.importKey('raw', peerPk, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+      const shared = await crypto.subtle.deriveBits({ name: 'ECDH', public: peerKey }, myKeys.privateKey, 256);
+      const fps = [fp(pc.localDescription.sdp), fp(pc.remoteDescription.sdp)].sort().join('|');
+      const pks = [b64u(myPk), f.h].sort().join('|');
+      const salt = new Uint8Array(await crypto.subtle.digest('SHA-256', te.encode('sir-pass:' + $('pass').value.normalize('NFC').trim())));
+      const hk = await crypto.subtle.importKey('raw', shared, 'HKDF', false, ['deriveKey']);
+      aes = await crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt, info: te.encode('sir-p2p-v1|' + fps + '|' + pks) }, hk, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+      const h = new Uint8Array(await crypto.subtle.digest('SHA-256', te.encode('sir-safety|' + fps + '|' + pks)));
+      let n = ''; for (let i = 0; i < 15; i++) n += (h[i] % 10);
+      $('sn').textContent = n.match(/.{5}/g).join(' ');
+      myKeys = null; // forget private key — session key only
+      send({ k: 'hi' });
+    } catch (e) { sys('تعذّر إنشاء التشفير'); }
+    return;
+  }
+  if (!f.e || !aes) return;
+  let o;
+  try {
+    const raw = unb64u(f.e);
+    o = JSON.parse(td.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(0, 12) }, aes, raw.slice(12))));
+  } catch (e) {
+    if (!verified) { setSt('⚠️ كلمة السر الإضافية مختلفة', false); sys('⚠️ لم يُفك التشفير: كلمة السر الإضافية مختلفة عندكما، أو هناك من يعترض الاتصال. أنهيا المحادثة وابدآ من جديد.'); }
+    return;
+  }
+  handle(o);
+}
+async function send(o) {
+  if (!dc || dc.readyState !== 'open' || !aes) return false;
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aes, te.encode(JSON.stringify(o))));
+  const all = new Uint8Array(12 + ct.length); all.set(iv); all.set(ct, 12);
+  if (dc.bufferedAmount > 1024 * 1024) await new Promise(r => dc.addEventListener('bufferedamountlow', r, { once: true }));
+  dc.send(JSON.stringify({ e: b64u(all) }));
+  return true;
+}
+
+// ---------- protocol ----------
+const sent = new Map();
+function handle(o) {
+  switch (o.k) {
+    case 'hi': if (!verified) { verified = true; setSt('متصل · مشفّر من طرف لطرف', true); sys('🔒 اتصال مباشر مشفّر. قارنا رقم الأمان للتأكد.'); send({ k: 'hi' }); } break;
+    case 'm': bubble(o.id, String(o.s || ''), null, false, o.at, +o.ttl || 0); send({ k: 'ack', id: o.id }); break;
+    case 'img': pieces.set(o.id, { meta: o, parts: new Array(Math.min(+o.n || 0, 2000)), got: 0 }); break;
+    case 'ip': {
+      const p = pieces.get(o.id); if (!p || o.i >= p.parts.length || p.parts[o.i]) break;
+      p.parts[o.i] = o.d; p.got++;
+      if (p.got === p.parts.length) {
+        pieces.delete(o.id);
+        const type = /^image\/(jpeg|png|webp|gif)$/.test(p.meta.m) ? p.meta.m : 'image/jpeg';
+        try { bubble(o.id, '', new Blob([unb64u(p.parts.join(''))], { type }), false, p.meta.at, +p.meta.ttl || 0); send({ k: 'ack', id: o.id }); } catch (e) {}
+      }
+      break;
+    }
+    case 'ack': { const el = sent.get(o.id); if (el) el.querySelector('.tick').textContent = '✓✓'; break; }
+    case 'ty': $('typing').textContent = o.on ? 'يكتب…' : ''; clearTimeout(tyHide); if (o.on) tyHide = setTimeout(() => $('typing').textContent = '', 6000); break;
+    case 'ttl': setTtl(+o.v || 0, false); sys(ttlLabel(+o.v || 0, 'صاحبك')); break;
+    case 'bye': sys('صاحبك أنهى المحادثة.'); finish(false); break;
+  }
+}
+let tyHide = 0;
+
+// ---------- UI: chat ----------
+const log = $('log');
+function sys(t) { const d = document.createElement('div'); d.className = 'sys'; d.textContent = t; log.append(d); log.scrollTop = log.scrollHeight; }
+function setSt(t, on) { const s = $('st'); s.textContent = t; s.className = on ? 'on' : ''; }
+const time = at => new Date(at || Date.now()).toLocaleTimeString('ar', { hour: 'numeric', minute: '2-digit' });
+function bubble(id, text, blob, mine, at, life) {
+  const b = document.createElement('div'); b.className = 'bub' + (mine ? ' me' : '');
+  if (blob) { const u = URL.createObjectURL(blob); urls.add(u); const im = new Image(); im.alt = 'صورة'; im.src = u; im.onload = () => log.scrollTop = log.scrollHeight; b.append(im); }
+  if (text) b.append(document.createTextNode(text));
+  const meta = document.createElement('span'); meta.className = 'meta';
+  meta.textContent = (life ? '⏱️ ' : '') + time(at) + ' ';
+  if (mine) { const t = document.createElement('span'); t.className = 'tick'; t.textContent = '✓'; meta.append(t); sent.set(id, b); }
+  b.append(meta); log.append(b); log.scrollTop = log.scrollHeight;
+  if (life) setTimeout(() => { b.classList.add('gone'); setTimeout(() => { b.querySelectorAll('img').forEach(i => { URL.revokeObjectURL(i.src); urls.delete(i.src); }); b.remove(); sent.delete(id); }, 400); }, life * 1000);
+}
+function openChat() {
+  show('chat'); log.innerHTML = ''; $('typing').textContent = '';
+  setSt('جارٍ التحقق من المفاتيح…', false);
+  setTimeout(() => { if (!verified && !ended) setSt('⚠️ لم يكتمل التحقق', false); }, 8000);
+  $('box').focus();
+}
+async function sendText() {
+  const s = $('box').value.trim(); if (!s || !verified) return;
+  const id = rid(), at = Date.now();
+  if (await send({ k: 'm', id, s, at, ttl })) { bubble(id, s, null, true, at, ttl); $('box').value = ''; size(); tyOff(); }
+}
+function size() { const b = $('box'); b.style.height = 'auto'; b.style.height = Math.min(130, b.scrollHeight + 3) + 'px'; }
+let tyOn = false, tyT = 0;
+function tyOff() { if (tyOn) { tyOn = false; send({ k: 'ty', on: false }); } }
+$('box').addEventListener('input', () => { size(); if (!tyOn && verified) { tyOn = true; send({ k: 'ty', on: true }); } clearTimeout(tyT); tyT = setTimeout(tyOff, 2500); });
+$('box').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer:fine)').matches) { e.preventDefault(); sendText(); } });
+$('send').addEventListener('click', sendText);
+
+async function prepImage(f) {
+  if (f.type === 'image/gif' && f.size < 4e6) return f;
+  const bmp = await createImageBitmap(f, { imageOrientation: 'from-image' });
+  const s = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(bmp, 0, 0, c.width, c.height);
+  return new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+}
+$('picBtn').addEventListener('click', () => verified && $('pic').click());
+$('pic').addEventListener('change', async () => {
+  const f = $('pic').files[0]; $('pic').value = ''; if (!f || !verified) return;
+  try {
+    const blob = await prepImage(f);
+    const d = b64u(new Uint8Array(await blob.arrayBuffer())), PART = 12000, n = Math.ceil(d.length / PART);
+    const id = rid(), at = Date.now(), life = ttl;
+    await send({ k: 'img', id, m: blob.type, n, at, ttl: life });
+    for (let i = 0; i < n; i++) {
+      await send({ k: 'ip', id, i, d: d.slice(i * PART, (i + 1) * PART) });
+      $('prog').style.width = Math.round((i + 1) / n * 100) + '%';
+    }
+    setTimeout(() => $('prog').style.width = '0', 400);
+    bubble(id, '', blob, true, at, life);
+  } catch (e) { sys('تعذّر إرسال الصورة'); $('prog').style.width = '0'; }
+});
+
+// ---------- menu ----------
+$('menuBtn').addEventListener('click', e => { e.stopPropagation(); $('menu').hidden = !$('menu').hidden; });
+document.addEventListener('click', e => { if (!$('menu').contains(e.target)) $('menu').hidden = true; });
+$('showSafety').addEventListener('click', () => { $('safety').hidden = !$('safety').hidden; $('menu').hidden = true; });
+const ttlLabel = (v, who) => v ? '⏱️ ' + who + ' فعّل الرسائل المختفية: ' + ({ 30: '٣٠ ثانية', 300: '٥ دقائق', 3600: 'ساعة' }[v] || v + ' ث') : '⏱️ ' + who + ' أوقف الرسائل المختفية';
+function setTtl(v, announce) {
+  ttl = v;
+  document.querySelectorAll('[data-ttl]').forEach(b => b.classList.toggle('sel', +b.dataset.ttl === v));
+  if (announce) { send({ k: 'ttl', v }); sys(ttlLabel(v, 'أنت')); }
+}
+document.querySelectorAll('[data-ttl]').forEach(b => b.addEventListener('click', () => { setTtl(+b.dataset.ttl, true); $('menu').hidden = true; }));
+let endArm = 0;
+$('endBtn').addEventListener('click', async () => {
+  if (Date.now() - endArm > 3000) { endArm = Date.now(); $('endBtn').textContent = 'اضغط مرة أخرى للتأكيد'; setTimeout(() => $('endBtn').textContent = 'إنهاء المحادثة ومسحها', 3000); return; }
+  try { await send({ k: 'bye' }); } catch (e) {}
+  finish(true);
+});
+
+// ---------- lifecycle ----------
+function lost(t) {
+  if (ended) return;
+  if ($('chat').hidden) { say($('hostMsg'), t, 'err'); say($('guestMsg'), t, 'err'); return; }
+  setSt('غير متصل', false); sys(t + ' لبدء محادثة جديدة: ⋮ ← إنهاء المحادثة.');
+  verified = false;
+}
+function reset() {
+  ended = false; verified = false; aes = null; myKeys = null; ttl = 0; pieces.clear(); sent.clear();
+  try { dc && dc.close(); } catch (e) {} try { pc && pc.close(); } catch (e) {}
+  dc = null; pc = null;
+}
+function finish(goHome) {
+  ended = true;
+  urls.forEach(u => URL.revokeObjectURL(u)); urls.clear();
+  log.innerHTML = '';
+  try { dc && dc.close(); } catch (e) {} try { pc && pc.close(); } catch (e) {}
+  dc = null; pc = null; aes = null; verified = false;
+  setTtl(0, false); $('answerCard').hidden = true; $('offerIn').value = ''; $('answerOut').value = '';
+  if (goHome !== false) show('home'); else { setSt('انتهت', false); setTimeout(() => show('home'), 2500); }
+}
+
+// ---------- copy / share ----------
+async function copy(el, btn) {
+  try { await navigator.clipboard.writeText(el.value); } catch (e) { el.select(); document.execCommand('copy'); }
+  const t = btn.textContent; btn.textContent = 'نُسخ ✓'; setTimeout(() => btn.textContent = t, 1500);
+}
+async function share(el, btn) {
+  if (navigator.share) { try { await navigator.share({ text: el.value }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  copy(el, btn);
+}
+$('copyOffer').addEventListener('click', e => copy($('offerOut'), e.currentTarget));
+$('shareOffer').addEventListener('click', e => share($('offerOut'), e.currentTarget));
+$('copyAnswer').addEventListener('click', e => copy($('answerOut'), e.currentTarget));
+$('shareAnswer').addEventListener('click', e => share($('answerOut'), e.currentTarget));
+
+$('goHost').addEventListener('click', () => startHost().catch(() => say($('hostMsg'), 'هذا المتصفح لا يدعم الاتصال المباشر', 'err')));
+$('goGuest').addEventListener('click', () => { show('guest'); $('answerCard').hidden = true; say($('guestMsg'), ''); $('offerIn').focus(); });
+$('answerBtn').addEventListener('click', startGuest);
+$('connectBtn').addEventListener('click', hostConnect);
+document.querySelectorAll('[data-home]').forEach(b => b.addEventListener('click', () => { reset(); show('home'); }));
+
+// invite in URL hash: open guest screen pre-filled (the hash never reaches any server)
+if (/^#SIR-O/.test(location.hash)) { $('offerIn').value = decodeURIComponent(location.hash.slice(1)); history.replaceState(null, '', location.pathname); show('guest'); }
+if (!window.RTCPeerConnection) { $('goHost').disabled = true; $('goGuest').disabled = true; document.querySelector('.lead').textContent = 'هذا المتصفح لا يدعم الاتصال المباشر (WebRTC). افتح الصفحة في Chrome أو Safari أو Firefox.'; }
+}
+</script>
+</body>
+</html>
